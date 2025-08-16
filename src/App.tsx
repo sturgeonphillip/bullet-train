@@ -1,6 +1,6 @@
 import './index.css'
 import { Clock } from './ui/Clock/Clock'
-// Main is main for entries (routines)
+
 import Entry from './ui/Journal/Display'
 import { HydrationTracker } from './ui/Hydration/HydrationTracker'
 import Errands from './ui/Errands/Display'
@@ -9,12 +9,14 @@ function App() {
   return (
     <>
       <div>
-        <div className='display-container'>
-          <Clock />
+        <Clock />
+        <div>
+          {/* <div className='display-container'> */}
           <h1>
             <a
               href='http://localhost:3001'
               rel='noopener noreferrer'
+              className='bt-title'
             >
               bullet-train
             </a>

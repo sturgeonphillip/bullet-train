@@ -1,27 +1,63 @@
 /* root colors, spacing, typography variables */
 :root {
-  --wash: #f5f5f5;
-
   /* base colors */
-  --black: 0, 0, 0;
-  --bg-dark: 17, 17, 17;
-  --bg-dark-detail: 15, 15, 15;
+  --bg-dark: rgb(57, 54, 54);
+  --bg-dark-detail: rgba(73, 73, 73);
+  --black: rgba(0, 0, 0);
+  --delete: rgba(214, 22, 22);
 
-  /* brand palettes */
-  --ocean: 8, 140, 170;
-  --ocean-alpha: 8, 140, 170, 0.75;
+  /* TODO: fix colors already applied in rgb */
+  --wash: rgb(235, 235, 235);
+  --metal: rgb(136, 136, 136);
+  --rock: rgb(55, 55, 55);
 
-  --kapowski: 192, 71, 117;
-  --kapowski-alpha: 192, 71, 117, 0.75;
+  --aquatic: rgba(24, 190, 228);
+  --blueberry: rgba(74, 174, 246);
+  --flume: rgba(100, 108, 255);
+  --flush: rgba(172, 54, 221);
+  --flushya: rgba(245, 0, 188);
+  --river: rgb(49, 102, 147);
 
-  --tangerine: 237, 126, 33;
-  --tangerine-alpha: 237, 126, 33, 0.75;
+  /* bottle palettes */
+  --ocean: rgba(8, 140, 170);
+  --ocean-alpha: rgba(8, 140, 170, 0.75);
 
-  --melon: 229, 87, 79;
-  --melon-alpha: 229, 87, 79, 0.75;
+  --kapowski: rgba(192, 71, 117);
+  --kapowski-alpha: rgba(192, 71, 117, 0.75);
 
-  /* spacing */
-  --radius: 13px;
+  --tangerine: rgba(237, 126, 33);
+  --tangerine-alpha: rgba(237, 126, 33, 0.75);
+
+  --melon: rgba(229, 87, 79);
+  --melon-alpha: rgba(229, 87, 79, 0.75);
+
+  --bottle-overflow-div: rgba(0, 0, 0);
+
+  /* shadows */
   --shadow-light: 0 5px 7px rgba(0, 0, 0, 0.08);
   --shadow-heavy: 0 10px 12px rgba(0, 0, 0, 0.1);
+  --react-ds: rgba(97, 218, 251, 0.667);
+  --vite-ds: rgba(100, 108, 255, 0.667);
+
+  /* *** spacing *** */
+  --radius: 13px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* fonts */
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-md: 1rem;
+  --font-lg: 1.25rem;
+  --font-xl: 1.5rem;
+  --font-primary: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  /* mobile-first breakpoints */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
 }

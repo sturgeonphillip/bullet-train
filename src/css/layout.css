@@ -21,3 +21,39 @@
   align-items: center;
   padding: 1rem;
 }
+
+/* ===============================
+ Mobile-First Responsive Breakpoints
+================================ */
+
+/* base/mobile (default) 
+  - widths up to 375px
+  - all styles outside media queries apply here
+*/
+
+@media (max-width: 320px) {
+  body {
+    font-size: 14px;
+  }
+  .card {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+  body {
+    font-size: 15px;
+  }
+  .display {
+    margin: 0 20px;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+  .card {
+    padding: 1.5rem;
+  }
+}

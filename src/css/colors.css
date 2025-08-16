@@ -71,15 +71,17 @@ a:hover {
 }
 
 button {
-  border-radius: 13px;
   border: 1px solid #373737;
-  padding: 0.25em 0.5em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
+  border-radius: 13px;
   box-shadow:
     0 10px 12px rgba(0, 0, 0, 0.1),
     0 5px 7px rgba(0, 0, 0, 0.08);
+
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 500;
+
+  padding: 0.25em 0.5em;
   transition:
     border-color 0.25s,
     opacity 0.25s;

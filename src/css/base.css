@@ -1,40 +1,105 @@
 /* reset + shared element styles */
+:root {
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+    'Lucida Sans', Arial, sans-serif;
+  line-height: 1;
+  font-weight: 500;
+
+  color-scheme: light dark;
+  color: var(--wash);
+  background-color: var(--bg-dark);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  /* -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; */
+}
+
 body {
   margin: 0;
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  font-weight: 400;
-  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  display: flex;
-  align-items: flex-start;
-  place-items: center;
-
-  background-color: rgb(var(--bg-dark));
-  color: var(--wash);
 }
 
 a {
-  font-weight: 500;
-  text-decoratin: none;
-  color: inherit;
+  color: var(--aquatic);
+  font-weight: 400;
+  text-decoration: none;
+  cursor: default;
 }
 
-button {
-  border-radius: var(--radius);
-  border: 1px solid #373737;
-  padding: 0.25em 0.5em;
-  font-size: 1em;
+a:hover {
+  color: var(--river);
   font-weight: 500;
-  font-family: inherit;
+}
+
+/* TODO: find place for individual classes */
+.bt-title {
+  color: var(--flushya);
+}
+
+a:visited {
+  color: var(--blueberry);
+}
+
+/* TODO: find place individual classes */
+.acme {
+  font-family: 'Acme', sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+/* TODO: improve button shape, size, shadow */
+button {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--metal);
+  border-radius: var(--radius);
+  background-color: var(--rock);
   box-shadow: var(--shadow-heavy), var(--shadow-light);
-  transition:
-    border-color 0.25s,
-    opacity 0.25s;
-  /* cursor: none; */
-  cursor: pointer;
+
+  font-size: 1em;
+  font-family: inherit;
+  text-decoration: none;
+
+  cursor: default;
 }
 
 button:hover {
+  /* border-color: var(--river); */
   opacity: 0.65;
+}
+
+button:focus,
+button:focus-visible {
+  /* outline: 4px auto -webkit-focus-ring-color; */
+}
+
+img {
+  border-radius: 15px;
+  max-width: 500px;
+  max-height: 100vh;
+  background-color: var(--wash);
+  box-shadow: var(--shadow-heavy), var(--shadow-light);
+  margin: 20px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: var(--river);
+    background-color: var(--wash);
+  }
+  a:hover {
+    border-color: var(--flume);
+  }
+  button {
+    background-color: var(--metal);
+  }
+
+  button:hover {
+    border-color: var(--river);
+    opacity: 0.65;
+  }
 }

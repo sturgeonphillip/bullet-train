@@ -1,3 +1,46 @@
+/* Clock */
+.clock {
+  font-style: italic;
+  /* background: linear-gradient(
+    -355deg,
+    var(--aquatic),
+    var(--aquatic),
+    var(--ocean),
+    var(--ocean),
+    var(--flushya),
+    var(--flushya),
+    var(--flushya),
+    var(--flushya)
+  ); */
+  background: linear-gradient(
+    -343deg,
+    /* rgba(24, 190, 228),
+    rgba(24, 190, 228), */ rgba(24, 190, 228),
+    #00ffff,
+    #00ffff,
+    #00ffff,
+    #00ffff,
+    #7fff00,
+    #7fff00,
+    #7fff00,
+    #7fff00,
+    #7fff00,
+    #7fff00,
+    #7fff00,
+    #7fff00
+  );
+  /* var(--ocean),
+    var(--aquatic),
+    var(--aquatic),
+    var(--aquatic),
+    var(--aquatic),
+    var(--aquatic) */
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hydration */
 .bottle-cap-div {
   background-color: rgb(var(--black));
   border-radius: var(--radius) var(--radius) 0 0;
