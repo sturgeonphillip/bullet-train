@@ -10,8 +10,7 @@ import {
 } from './operations/entryOperations'
 import EntryShape from './EntryShape'
 import MissingShape from './MissingShape'
-import OptionShape from './OptionsShape'
-import './fix.css'
+import OptionsShape from './OptionsShape'
 
 const DisplayEntry = () => {
   const [entryDate, setEntryDate] = useState(getUTCDateKey())
@@ -133,7 +132,7 @@ const DisplayEntry = () => {
 
       case WizardStateEnum.LIST_OPTIONS:
         return adjacentLists ? (
-          <OptionShape
+          <OptionsShape
             inputDate={entryDate}
             candidates={adjacentLists}
             wizard={wizard}

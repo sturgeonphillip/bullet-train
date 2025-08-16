@@ -1,4 +1,4 @@
-import './App.css'
+import './index.css'
 import { Clock } from './ui/Clock/Clock'
 // Main is main for entries (routines)
 import Entry from './ui/Journal/Display'
@@ -32,3 +32,12 @@ function App() {
 }
 
 export default App
+
+/**
+ * const oneDaysAgo = 1754595807528
+ * const twoDaysAgo = 1754682207528
+ *
+ * // now is approx 13:32 on aug 10, 2025
+ * const fourHrAgo = 1754843497784
+ *
+ */

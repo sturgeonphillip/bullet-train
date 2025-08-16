@@ -1,0 +1,27 @@
+/* root colors, spacing, typography variables */
+:root {
+  --wash: #f5f5f5;
+
+  /* base colors */
+  --black: 0, 0, 0;
+  --bg-dark: 17, 17, 17;
+  --bg-dark-detail: 15, 15, 15;
+
+  /* brand palettes */
+  --ocean: 8, 140, 170;
+  --ocean-alpha: 8, 140, 170, 0.75;
+
+  --kapowski: 192, 71, 117;
+  --kapowski-alpha: 192, 71, 117, 0.75;
+
+  --tangerine: 237, 126, 33;
+  --tangerine-alpha: 237, 126, 33, 0.75;
+
+  --melon: 229, 87, 79;
+  --melon-alpha: 229, 87, 79, 0.75;
+
+  /* spacing */
+  --radius: 13px;
+  --shadow-light: 0 5px 7px rgba(0, 0, 0, 0.08);
+  --shadow-heavy: 0 10px 12px rgba(0, 0, 0, 0.1);
+}

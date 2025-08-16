@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { v4 as uuid } from 'uuid'
 import { HydrationBottle } from './HydrationBottle'
 import { debouncePatchTotalOunces } from './debouncer/patchTotalOunces'
-import './hydration.css'
 import { getTodayKey } from '../../utils/dateUtils'
 
 export interface BottleStateProps {

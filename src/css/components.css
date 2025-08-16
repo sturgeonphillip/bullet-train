@@ -1,0 +1,46 @@
+.bottle-cap-div {
+  background-color: rgb(var(--black));
+  border-radius: var(--radius) var(--radius) 0 0;
+  height: 20px;
+  width: 100%;
+}
+
+.bottle-overflow-div {
+  background-color: rgba(var(--bg-dark-detail), 0.75);
+  display: block;
+}
+
+.bottle {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 100%;
+  box-shadow: var(--shadow-light);
+}
+
+.bottle.blue {
+  --color-main: rgba(var(--ocean-alpha));
+  --color-thumb: rgb(var(--ocean));
+}
+
+.bottle.pink {
+  --color-main: rgba(var(--kapowski-alpha));
+  --color-thumb: rgb(var(--kapowski));
+}
+
+.bottle.orange {
+  --color-main: rgba(var(--tangerine-alpha));
+  --color-thumb: rgb(var(--tangerine));
+}
+
+.bottle.green {
+  --color-main: rgba(var(--melon-alpha));
+  --color-thumb: rgb(var(--melon));
+}
+
+.bottle .thumb {
+  background-color: var(--color-thumb);
+  height: 8px;
+  width: 100%;
+  border-radius: var(--radius);
+}
