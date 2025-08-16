@@ -1,41 +1,15 @@
-/* Clock */
-.clock {
+/* main title */
+.bt-title {
   font-style: italic;
-  /* background: linear-gradient(
-    -355deg,
-    var(--aquatic),
-    var(--aquatic),
-    var(--ocean),
-    var(--ocean),
-    var(--flushya),
-    var(--flushya),
-    var(--flushya),
-    var(--flushya)
-  ); */
+  font-weight: 800;
   background: linear-gradient(
-    -343deg,
-    /* rgba(24, 190, 228),
-    rgba(24, 190, 228), */ rgba(24, 190, 228),
-    #00ffff,
-    #00ffff,
-    #00ffff,
-    #00ffff,
-    #7fff00,
-    #7fff00,
-    #7fff00,
-    #7fff00,
-    #7fff00,
-    #7fff00,
-    #7fff00,
-    #7fff00
+    /* to right, */ 157deg,
+    var(--aquatic),
+    var(--aquatic),
+    var(--melon),
+    var(--melon),
+    var(--melon)
   );
-  /* var(--ocean),
-    var(--aquatic),
-    var(--aquatic),
-    var(--aquatic),
-    var(--aquatic),
-    var(--aquatic) */
-
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -86,4 +60,93 @@
   height: 8px;
   width: 100%;
   border-radius: var(--radius);
+}
+
+/* Clock */
+.clock-container {
+  display: flex;
+  flex-direction: column;
+  /* place-items: center; */
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+}
+
+.bt-title a {
+  font-size: 2rem;
+  text-decoration: none;
+  color: var(--wash);
+  letter-spacing: 1px;
+  display: inline-block;
+}
+
+.clock-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+}
+
+.time-date-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.time-container,
+.date-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.clock-time,
+.clock-date {
+  font-size: 2.5rem;
+  color: var(--wash);
+  /* font-family: 'Monospace', sans-serif; */
+  /* text-overflow: ellipsis; */
+  /* overflow: hidden; */
+}
+
+.separator {
+  font-size: 2.5rem;
+  color: var(--wash);
+  margin: 0 10px;
+}
+
+.bt-title {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .bt-title a {
+    font-size: 3rem;
+  }
+
+  .clock-time,
+  .clock-date {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bt-title a {
+    font-size: 4rem;
+  }
+
+  .clock-time,
+  .clock-date {
+    font-size: 2rem;
+  }
 }

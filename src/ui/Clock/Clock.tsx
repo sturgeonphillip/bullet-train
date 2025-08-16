@@ -21,16 +21,18 @@ export const Clock = () => {
   })
 
   const formattedDate = formatter.format(today)
-  // console.log(formattedDate.replace(/,\s/, ' '), 'dogs');
+
   return (
     <>
-      <h1
-        id='clock'
-        className='clock'
-      >
-        {time.toLocaleTimeString('en-US', { hour12: false })}
-      </h1>
-      <h2>{formattedDate}</h2>
+      <div id='clock'>
+        <h1
+          id='clock'
+          className='clock-time'
+        >
+          {time.toLocaleTimeString('en-US', { hour12: false })}
+        </h1>
+        <p className='clock-date'>{formattedDate}</p>
+      </div>
     </>
   )
 }

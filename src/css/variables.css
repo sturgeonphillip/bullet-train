@@ -28,8 +28,11 @@
   --tangerine: rgba(237, 126, 33);
   --tangerine-alpha: rgba(237, 126, 33, 0.75);
 
-  --melon: rgba(229, 87, 79);
-  --melon-alpha: rgba(229, 87, 79, 0.75);
+  --melon: rgba(150, 237, 107, 0.75);
+  --melon-thumb: rgb(63, 171, 9);
+
+  --auburn: rgba(229, 87, 79);
+  --auburn-alpha: rgba(229, 87, 79, 0.75);
 
   --bottle-overflow-div: rgba(0, 0, 0);
 

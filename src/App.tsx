@@ -1,6 +1,6 @@
 import './index.css'
-import { Clock } from './ui/Clock/Clock'
-
+// import Clock from './ui/Clock/ClockII'
+import ClockIII from './ui/Clock/ClockIII'
 import Entry from './ui/Journal/Display'
 import { HydrationTracker } from './ui/Hydration/HydrationTracker'
 import Errands from './ui/Errands/Display'
@@ -9,7 +9,11 @@ function App() {
   return (
     <>
       <div>
-        <Clock />
+        <div className='clock-container'>
+          {/* <ClockII />
+        <Clock /> */}
+          <ClockIII />
+        </div>
         <div>
           {/* <div className='display-container'> */}
           <h1>
