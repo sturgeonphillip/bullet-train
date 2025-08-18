@@ -1,5 +1,4 @@
 import './index.css'
-// import Clock from './ui/Clock/ClockII'
 import ClockIII from './ui/Clock/ClockIII'
 import Entry from './ui/Journal/Display'
 import { HydrationTracker } from './ui/Hydration/HydrationTracker'
@@ -14,25 +13,13 @@ function App() {
         <Clock /> */}
           <ClockIII />
         </div>
+
         <div>
-          {/* <div className='display-container'> */}
-          <h1>
-            <a
-              href='http://localhost:3001'
-              rel='noopener noreferrer'
-              className='bt-title'
-            >
-              bullet-train
-            </a>
-          </h1>
-          <hr />
-          <div>
-            <HydrationTracker />
-            <Entry />
-          </div>
+          <HydrationTracker />
+          <Entry />
         </div>
-        <Errands />
       </div>
+      <Errands />
     </>
   )
 }

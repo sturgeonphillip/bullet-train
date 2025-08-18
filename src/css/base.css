@@ -1,14 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://c.webfontfree.com/c.js?f=WatchtowerAcademy');
+
 /* reset + shared element styles */
 :root {
-  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
-    'Lucida Sans', Arial, sans-serif;
+  font-family: Helsinki, monospace;
   line-height: 1;
-  font-weight: 500;
-
+  letter-spacing: 2px;
   color-scheme: light dark;
   color: var(--wash);
   background-color: var(--bg-dark);
-  font-synthesis: none;
+  /* font-synthesis: none; */
   text-rendering: optimizeLegibility;
 
   /* -webkit-font-smoothing: antialiased;
@@ -102,4 +104,11 @@ img {
     border-color: var(--river);
     opacity: 0.65;
   }
+}
+
+.exo-2-use {
+  font-family: 'Exo 2', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
 }

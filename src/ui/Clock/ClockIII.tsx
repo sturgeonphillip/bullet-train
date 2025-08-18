@@ -14,26 +14,41 @@ const Clock = () => {
     return () => clearTimeout(timer)
   }, [time, today])
 
+  // const formattedDay = today.format('dddd')
   const formattedDate = today.format('dddd D MMMM YYYY')
 
   return (
     <div className='clock-content'>
-      <h1 className='bt-title'>
+      {/* <div className='bt-title'>
         <a
           href='http://localhost:3001'
           rel='noopener noreferrer'
         >
           bullet-train
         </a>
-      </h1>
+      </div> */}
+      <div className='bt-separate'>
+        <a
+          href='http://localhost:3001'
+          rel='noopener noreferrer'
+        >
+          <span className='bullet-title'>bullet </span>
+
+          {/* <span className='train-title'>t</span> */}
+          {/* <span className='bullet-title'>t</span> */}
+          <span className='train-title'>train</span>
+        </a>
+      </div>
 
       <div className='time-date-container'>
         <div className='time-container'>
           <span className='clock-time'>{time.format('HH:mm:ss')}</span>
+          {/* <span className='formatted-day'> {formattedDay}</span> */}
         </div>
-        <div className='separator'>|</div>
+
+        <span className='separator'> | </span>
         <div className='date-container'>
-          <p className='clock-date'>{formattedDate}</p>
+          <span className='clock-date'>{formattedDate}</span>
         </div>
       </div>
     </div>

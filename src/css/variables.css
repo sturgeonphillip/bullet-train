@@ -18,6 +18,17 @@
   --flushya: rgba(245, 0, 188);
   --river: rgb(49, 102, 147);
 
+  /* 997h */
+  --nb-black: #101010;
+  --nb-dark-blue: #139bb6;
+  --nb-super-blue: #128ebb;
+  --nb-mid-blue: #1080c0;
+  --nb-light-blue: #85bbdd;
+  --nb-super-pink: #f83868;
+  --nb-mid-pink: #fa6a8e;
+
+  --nb-light-pink: #fc9cb4;
+  --white-gum: #f8f8f8;
   /* bottle palettes */
   --ocean: rgba(8, 140, 170);
   --ocean-alpha: rgba(8, 140, 170, 0.75);
