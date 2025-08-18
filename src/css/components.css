@@ -1,63 +1,18 @@
-/* Hydration */
-.bottle-cap-div {
-  background-color: rgb(var(--black));
-  border-radius: var(--radius) var(--radius) 0 0;
-  height: 20px;
-  width: 100%;
-}
-
-.bottle-overflow-div {
-  background-color: rgba(var(--bg-dark-detail), 0.75);
-  display: block;
-}
-
-.bottle {
-  position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
-  height: 100%;
-  box-shadow: var(--shadow-light);
-}
-
-.bottle.blue {
-  --color-main: rgba(var(--ocean-alpha));
-  --color-thumb: rgb(var(--ocean));
-}
-
-.bottle.pink {
-  --color-main: rgba(var(--kapowski-alpha));
-  --color-thumb: rgb(var(--kapowski));
-}
-
-.bottle.orange {
-  --color-main: rgba(var(--tangerine-alpha));
-  --color-thumb: rgb(var(--tangerine));
-}
-
-.bottle.green {
-  --color-main: rgba(var(--melon-alpha));
-  --color-thumb: rgb(var(--melon));
-}
-
-.bottle .thumb {
-  background-color: var(--color-thumb);
-  height: 8px;
-  width: 100%;
-  border-radius: var(--radius);
-}
+/* Hydration  */
 
 /* Clock */
-.clock-container {
+.title-clock-container {
   display: flex;
   flex-direction: column;
   place-items: center;
-
   width: 100%;
   text-align: center;
+  letter-spacing: 2px;
   /* font-family: 'Alumni', sans-serif; */
 }
 
-.bt-separate a {
+.title-container a {
+  width: 100%;
   font-size: 4rem;
   font-weight: 600;
   color: var(--wash);
@@ -67,7 +22,7 @@
   transform: scaleX(0.77);
 }
 
-.bt-separate {
+.title-container {
   font-style: italic;
   font-family: 'Exo 2';
   text-shadow:
@@ -78,14 +33,14 @@
 }
 
 .bullet-title {
-  color: var(--nb-dark-blue);
+  color: var(--nb-light-blue);
 }
 
 .train-title {
   color: var(--nb-super-pink);
 }
 
-.clock-content {
+.title-clock-content {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -97,29 +52,37 @@
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  color: var(--metal);
   width: 100%;
-  margin-top: 5px;
 }
 
-.time-container,
-.date-container {
+.time-container {
   display: flex;
-  justify-content: flex-start;
+  place-items: center;
   align-items: center;
   overflow: hidden;
   white-space: nowrap;
   min-width: 80px;
 }
 
+.date-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 100px;
+}
+
 .clock-time,
 .clock-date {
   font-size: 1rem;
-  color: var(--wash);
+  /* color: var(--wash); */
 }
 
 .formatted-day {
   font-size: 1rem;
-  color: var(--wash);
+  /* color: var(--wash); */
   font-weight: 600;
   letter-spacing: 1px;
 }
@@ -127,7 +90,7 @@
 .separator {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--wash);
+  /* color: var(--wash); */
   margin: 0 10px;
 }
 
@@ -185,5 +148,173 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   margin-bottom: 15px;
   display: flex;
   justify-content: center;
+  width: 100%;
+} */
+
+.hydration-tracker {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  /* place-items: center; */
+  /* flex-direction: column; */
+}
+
+.hydration-total {
+  margin-left: 2rem;
+  /* font-size: 1rem; */
+  font-weight: 500;
+  /* color: #1dcaca */
+  color: var(--nb-light-blue);
+}
+
+.bottle-container-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 10px 0 10px;
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.bottle-container-div:hover > .bottle-slider-root,
+.bottle-container-div:active > .bottle-slider-root,
+.bottle-container-div:focus > .bottle-slider-root {
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(197, 197, 197, 0.5);
+}
+
+.bottle-cap-div {
+  background-color: rgb(var(--black));
+  border-radius: 3px;
+  width: 76px;
+  height: 50px;
+  margin-bottom: 2px;
+}
+
+.bottle-overflow-div {
+  position: absolute;
+  margin-top: 18px;
+  width: 65px;
+  height: 3px;
+  /* part of cap height */
+  border-top: 5px solid var(--black);
+  border-left: 2px solid var(--black);
+  border-right: 2px solid var(--black);
+  background-color: var(blue);
+  /* var(--bottle-overflow-div); */
+  display: block;
+  z-index: 10;
+}
+
+.bottle-overflow-div.full {
+  background-color: blue;
+  /* var(--color-main); */
+}
+
+.bottle-slider-root {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 11rem;
+}
+
+.bottle-slider-track {
+  background-color: transparent;
+  border: 2px solid var(--black);
+  border-radius: 0.75rem;
+  box-shadow: 0 0 2px rgba(197, 197, 197, 0.25);
+  flex-grow: 1;
+  position: relative;
+  width: 100px;
+}
+
+.bottle-slider-track:active,
+.bottle-slider-track:focus,
+.bottle-slider-track.full:active {
+  box-shadow: 0 0 10px rgba(197, 197, 197, 0.5);
+}
+
+.bottle-slider-range {
+  background-color: blue;
+  /* var(--color-main); */
+  box-shadow: -2px 0 0 0 var(--black);
+  position: absolute;
+  width: 100px;
+  left: 0;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.bottle-slider-range.full {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.bottle-thumb-div {
+  width: 100px;
+  margin-left: 2px;
+  outline: none;
+  height: 10px;
+  display: block;
+  /* background-color: lightseagreen; */
+}
+
+.bottle-thumb-div:hover,
+.bottle-thumb-div:focus {
+  background-color: lightseagreen;
+  border-bottom-style: none;
+}
+
+.bottle-thumb-empty {
+  border-left-width: 2px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+  /* border-color: var(--black); */
+  /* backgroun-color: transparent; */
+  position: relative;
+}
+
+.bottle-thumb-empty:hover,
+.bottle-thumb-empty:hover,
+.bottle-thumb-empty:active {
+  background-color: cornflowerblue;
+  margin-bottom: 4px;
+  opacity: 65%;
+}
+
+.bottle-thumb-full {
+  width: 100px;
+  outline: none;
+  height: 14px;
+  display: block;
+  border-top: 2px solid var(--black);
+  border-left: 2px solid var(--black);
+  border-right: 2px solid var(--black);
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+  background-color: transparent;
+}
+
+/* manages thumb when water is full */
+.bottle-thumb-full:hover,
+.bottle-thumb-full:focus {
+  background-color: chartreuse;
+  /* var(--color-thumb); */
+  height: 12px;
+  border-bottom-style: none;
+}
+
+.ounces-p {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+/* 
+.slider-track {
+  background: #cbd5e1;
+  position: relative;
+  flex-grow: 1;
+  border-radius: 9999px;
   width: 100%;
 } */
