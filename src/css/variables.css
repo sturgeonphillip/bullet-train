@@ -18,12 +18,12 @@
   --flushya: rgba(245, 0, 188);
   --river: rgb(49, 102, 147);
 
-  /* 997h */
+  /* 997h South Beach */
   --nb-black: #101010;
   --nb-dark-blue: #139bb6;
   --nb-super-blue: #128ebb;
   --nb-mid-blue: #1080c0;
-  --nb-light-blue: #85bbdd;
+  --nb-light-blue: #59cfefff;
   --nb-super-pink: #f83868;
   --nb-mid-pink: #fa6a8e;
 
@@ -31,16 +31,16 @@
   --white-gum: #f8f8f8;
   /* bottle palettes */
   --ocean: rgba(8, 140, 170);
-  --ocean-alpha: rgba(8, 140, 170, 0.75);
+  --ocean-alpha: rgba(8, 140, 170, 0.1);
 
   --kapowski: rgba(192, 71, 117);
-  --kapowski-alpha: rgba(192, 71, 117, 0.75);
+  --kapowski-alpha: rgba(192, 71, 117, 0.1);
 
   --tangerine: rgba(237, 126, 33);
-  --tangerine-alpha: rgba(237, 126, 33, 0.75);
+  --tangerine-alpha: rgba(196, 114, 46, 0.2);
 
-  --melon: rgba(150, 237, 107, 0.75);
-  --melon-thumb: rgb(63, 171, 9);
+  --melon: rgb(63, 171, 9);
+  --melon-alpha: rgba(150, 237, 107, 0.1);
 
   --auburn: rgba(229, 87, 79);
   --auburn-alpha: rgba(229, 87, 79, 0.75);
@@ -52,6 +52,22 @@
   --shadow-heavy: 0 10px 12px rgba(0, 0, 0, 0.1);
   --react-ds: rgba(97, 218, 251, 0.667);
   --vite-ds: rgba(100, 108, 255, 0.667);
+
+  /* TODO: find a place for individual classes */
+  /* fonts */
+  /*
+    Acme
+    Lato (but i don't like the g)
+    Helvetica Rounded
+    ITC Avant Garde Gothic
+    Futura Now (https://www.myfonts.com/a/font/content/perfect-font-pairings/futura-now-font-monotype-imaging)
+
+    Tensile (https://www.fontcanyon.com/tensile-font/)
+
+    Moderna Grotesque (https://www.myfonts.com/collections/moderna-grotesque-font-latinotype?queryId=&eventName=Product%20Clicked&index=universal_search_data&objectIDs=MTA0MzE3NV80NjA0OThfMTc1MzEyMTczNA&positions=2&inline=true&userquery=moderna)
+
+    Peace & Houston Extra Bold (https://www.whatfontis.com/FF_Peace-Houston-Extra-Bold.font?text=997)
+  */
 
   /* *** spacing *** */
   --radius: 13px;
