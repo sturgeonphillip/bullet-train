@@ -16,10 +16,9 @@ export const HydrationBottle = ({
 
   return (
     <div className={`bottle-container-div ${colorClass}`}>
-      <div className='bottle-cap-div'></div>
-
+      <div className={`bottle-cap-div`}></div>
       <div
-        className={`bottle-overflow-div + ${ounces < 32 ? 'empty' : 'full'}`}
+        className={`bottle-overflow-div ${ounces < 32 ? 'empty' : 'full'}`}
       ></div>
 
       <Slider.Root
@@ -36,7 +35,7 @@ export const HydrationBottle = ({
           className='bottle-slider-track'
         >
           <Slider.Range
-            className={`bottle-slider-range + ${ounces < 32 ? 'empty' : 'full'}`}
+            className={`bottle-slider-range ${ounces < 32 ? 'empty' : 'full'}`}
           />
         </Slider.Track>
         <Slider.Thumb

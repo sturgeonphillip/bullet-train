@@ -1,38 +1,49 @@
 import { useState, useEffect } from 'react'
+import dayjs from 'dayjs'
 
-export const Clock = () => {
-  const [time, setTime] = useState(new Date())
-  const [today, setToday] = useState(new Date())
+const Clock = () => {
+  const [time, setTime] = useState(dayjs())
+  const [today, setToday] = useState(dayjs())
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setTime(new Date())
-      setToday(new Date())
+      setTime(dayjs())
+      setToday(dayjs())
     }, 1000)
 
     return () => clearTimeout(timer)
   }, [time, today])
 
-  const formatter = new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-
-  const formattedDate = formatter.format(today)
+  // const formattedDay = today.format('dddd')
+  const formattedDate = today.format('dddd D MMMM YYYY')
 
   return (
     <>
-      <div id='clock'>
-        <h1
-          id='clock'
-          className='clock-time'
-        >
-          {time.toLocaleTimeString('en-US', { hour12: false })}
-        </h1>
-        <p className='clock-date'>{formattedDate}</p>
+      <div className='title-clock-content'>
+        <div className='title-container'>
+          <a
+            href='http://localhost:3001'
+            rel='noopener noreferrer'
+          >
+            <span className='bullet-title'>bullet </span>
+
+            <span className='train-title'>train</span>
+          </a>
+        </div>
+
+        <div className='time-date-container'>
+          <div className='time-container'>
+            <span className='clock-time'>{time.format('HH:mm:ss')}</span>
+          </div>
+
+          <span className='separator'> | </span>
+          <div className='date-container'>
+            <span className='clock-date'>{formattedDate}</span>
+          </div>
+        </div>
       </div>
     </>
   )
 }
+
+export default Clock

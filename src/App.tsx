@@ -1,5 +1,5 @@
 import './index.css'
-import ClockIII from './ui/Clock/ClockIII'
+import Clock from './ui/Clock/Clock'
 import Entry from './ui/Journal/Display'
 import { HydrationTracker } from './ui/Hydration/HydrationTracker'
 import Errands from './ui/Errands/Display'
@@ -8,29 +8,17 @@ function App() {
   return (
     <>
       <div>
-        <div className='clock-container'>
-          {/* <ClockII />
-        <Clock /> */}
-          <ClockIII />
+        <div className='title-clock-container'>
+          <Clock />
         </div>
+        <HydrationTracker />
 
-        <div>
-          <HydrationTracker />
-          <Entry />
-        </div>
+        <Entry />
+
+        <Errands />
       </div>
-      <Errands />
     </>
   )
 }
 
 export default App
-
-/**
- * const oneDaysAgo = 1754595807528
- * const twoDaysAgo = 1754682207528
- *
- * // now is approx 13:32 on aug 10, 2025
- * const fourHrAgo = 1754843497784
- *
- */

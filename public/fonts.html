@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alumni+Sans+Pinstripe:ital@0;1&family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Anta&family=Audiowide&family=Bebas+Neue&family=Bruno+Ace+SC&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Genos:ital,wght@0,100..900;1,100..900&family=Goldman:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans+Display:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Orbit&family=Oxanium:wght@200..800&family=Passero+One&family=Play:wght@400;700&family=Prosto+One&family=Rajdhani:wght@300;400;500;600;700&family=Revalia&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Rubik:ital,wght@0,300..900;1,300..900&family=Saira+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&family=Saira:ital,wght@0,100..900;1,100..900&family=Syncopate:wght@400;700&family=Unica+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Alumni+Sans+Pinstripe:ital@0;1&family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Anta&family=Audiowide&family=Bebas+Neue&family=Bruno+Ace+SC&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Genos:ital,wght@0,100..900;1,100..900&family=Goldman:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans+Display:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Orbit&family=Oxanium:wght@200..800&family=Passero+One&family=Play:wght@400;700&family=Prosto+One&family=Rajdhani:wght@300;400;500;600;700&family=Revalia&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Rubik:ital,wght@0,300..900;1,300..900&family=Saira+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&family=Saira:ital,wght@0,100..900;1,100..900&family=Syncopate:wght@400;700&family=Unica+One&display=swap');
+
+      Exo 2: CSS class for a variable style
+
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+
+.exo-2-<uniquifier> {
+        font-family: 'Exo 2', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+      }
+      Alumni Sans: CSS class for a variable style
+
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+
+.alumni-sans-<uniquifier> {
+        font-family: 'Alumni Sans', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+      }
+      Alumni Sans Pinstripe: CSS classes
+
+.alumni-sans-pinstripe-regular {
+        font-family: 'Alumni Sans Pinstripe', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .alumni-sans-pinstripe-regular-italic {
+        font-family: 'Alumni Sans Pinstripe', sans-serif;
+        font-weight: 400;
+        font-style: italic;
+      }
+      Noto Sans Display: CSS class for a variable style
+
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+
+.noto-sans-display-<uniquifier> {
+        font-family: 'Noto Sans Display', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+        font-variation-settings: 'wdth' 100;
+      }
+      Lato: CSS classes
+
+.lato-thin {
+        font-family: 'Lato', sans-serif;
+        font-weight: 100;
+        font-style: normal;
+      }
+
+      .lato-light {
+        font-family: 'Lato', sans-serif;
+        font-weight: 300;
+        font-style: normal;
+      }
+
+      .lato-regular {
+        font-family: 'Lato', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .lato-bold {
+        font-family: 'Lato', sans-serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      .lato-black {
+        font-family: 'Lato', sans-serif;
+        font-weight: 900;
+        font-style: normal;
+      }
+
+      .lato-thin-italic {
+        font-family: 'Lato', sans-serif;
+        font-weight: 100;
+        font-style: italic;
+      }
+
+      .lato-light-italic {
+        font-family: 'Lato', sans-serif;
+        font-weight: 300;
+        font-style: italic;
+      }
+
+      .lato-regular-italic {
+        font-family: 'Lato', sans-serif;
+        font-weight: 400;
+        font-style: italic;
+      }
+
+      .lato-bold-italic {
+        font-family: 'Lato', sans-serif;
+        font-weight: 700;
+        font-style: italic;
+      }
+
+      .lato-black-italic {
+        font-family: 'Lato', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+      }
+      Roboto Mono: CSS class for a variable style
+
+// <weight>: Use a value from 100 to 700
+// <uniquifier>: Use a unique and descriptive class name
+
+.roboto-mono-<uniquifier> {
+        font-family: 'Roboto Mono', monospace;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+      }
+      Saira: CSS class for a variable style
+
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+
+.saira-<uniquifier> {
+        font-family: 'Saira', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+        font-variation-settings: 'wdth' 100;
+      }
+      Prosto One: CSS class
+
+.prosto-one-regular {
+        font-family: 'Prosto One', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      Syncopate: CSS classes
+
+.syncopate-regular {
+        font-family: 'Syncopate', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .syncopate-bold {
+        font-family: 'Syncopate', sans-serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+      Passero One: CSS class
+
+.passero-one-regular {
+        font-family: 'Passero One', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      Revalia: CSS class
+
+.revalia-regular {
+        font-family: 'Revalia', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      Unica One: CSS class
+
+.unica-one-regular {
+        font-family: 'Unica One', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      Genos: CSS class for a variable style
+
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+
+.genos-<uniquifier> {
+        font-family: 'Genos', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+      }
+      Saira Semi Condensed: CSS classes
+
+.saira-semi-condensed-thin {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 100;
+        font-style: normal;
+      }
+
+      .saira-semi-condensed-extralight {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 200;
+        font-style: normal;
+      }
+
+      .saira-semi-condensed-light {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 300;
+        font-style: normal;
+      }
+
+      .saira-semi-condensed-regular {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .saira-semi-condensed-medium {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 500;
+        font-style: normal;
+      }
+
+      .saira-semi-condensed-semibold {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      .saira-semi-condensed-bold {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      .saira-semi-condensed-extrabold {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 800;
+        font-style: normal;
+      }
+
+      .saira-semi-condensed-black {
+        font-family: 'Saira Semi Condensed', sans-serif;
+        font-weight: 900;
+        font-style: normal;
+      }
+      Rajdhani: CSS classes
+
+.rajdhani-light {
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 300;
+        font-style: normal;
+      }
+
+      .rajdhani-regular {
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .rajdhani-medium {
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 500;
+        font-style: normal;
+      }
+
+      .rajdhani-semibold {
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      .rajdhani-bold {
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+      Goldman: CSS classes
+
+.goldman-regular {
+        font-family: 'Goldman', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .goldman-bold {
+        font-family: 'Goldman', sans-serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+      Play: CSS classes
+
+.play-regular {
+        font-family: 'Play', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .play-bold {
+        font-family: 'Play', sans-serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+      Bruno Ace SC: CSS class
+
+.bruno-ace-sc-regular {
+        font-family: 'Bruno Ace SC', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      Orbit: CSS class
+
+.orbit-regular {
+        font-family: 'Orbit', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      Oxanium: CSS class for a variable style
+
+// <weight>: Use a value from 200 to 800
+// <uniquifier>: Use a unique and descriptive class name
+
+.oxanium-<uniquifier> {
+        font-family: 'Oxanium', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+      }
+      Anta: CSS class
+
+.anta-regular {
+        font-family: 'Anta', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      Audiowide: CSS class
+
+.audiowide-regular {
+        font-family: 'Audiowide', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      Rubik: CSS class for a variable style
+
+// <weight>: Use a value from 300 to 900
+// <uniquifier>: Use a unique and descriptive class name
+
+.rubik-<uniquifier> {
+        font-family: 'Rubik', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+      }
+      Nunito: CSS class for a variable style
+
+// <weight>: Use a value from 200 to 1000
+// <uniquifier>: Use a unique and descriptive class name
+
+.nunito-<uniquifier> {
+        font-family: 'Nunito', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+      }
+      Nunito Sans: CSS class for a variable style
+
+// <weight>: Use a value from 200 to 1000
+// <uniquifier>: Use a unique and descriptive class name
+
+.nunito-sans-<uniquifier> {
+        font-family: 'Nunito Sans', sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+        font-variation-settings:
+          'wdth' 100,
+          'YTLC' 500;
+      }
+      Bebas Neue: CSS class
+
+.bebas-neue-regular {
+        font-family: 'Bebas Neue', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body></body>
+</html>
