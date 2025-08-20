@@ -1,3 +1,4 @@
+// src/types/appTypes.ts
 import { Dispatch, SetStateAction } from 'react'
 import { WizardStateEnum } from './enums'
 
@@ -56,7 +57,7 @@ export interface EntryProps {
   routines: RoutineProps[]
 }
 
-// rename from EntriesObjectProps
+/** Entry is stored in db by date (or dateKey) */
 export interface EntriesArchiveProps {
   [date: string]: EntryProps
 }
@@ -65,11 +66,9 @@ export interface EntriesArchiveProps {
 export interface HydrationProps {
   goal?: number
   totalOz: number
-  // TODO: why add?
-  // updated?: number
 }
 
-// TODO: how will I integrate this (if at all?)
+// TODO: save for future - how will I integrate this (if at all?)
 export interface NoteProps {
   content: string
   format?: 'plain' | 'markdown'

@@ -5,14 +5,14 @@ const patchTotalOunces = async (
   total: number,
   i: number = 1
 ) => {
-  console.log('patchTotalOunces!', i)
+  console.log('patchTotalOunces!', (i += 1))
 
   await fetch(`http://localhost:3001/hydration/${dateKey}`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ totalOunces: total }),
+    body: JSON.stringify({ totalOz: total }),
   })
 }
 

@@ -1,11 +1,9 @@
-import { Router } from 'express';
-import * as hydration from '../controllers/hydration.controller';
+import { Router } from 'express'
+import { updateTotalOunces } from '../controllers/hydration.controller'
 
-const router = Router();
+const router = Router()
 
-router.get('/:date', hydration.getHydrationByDate);
-router.post('/:date', hydration.createHydrationDay);
-router.patch('/:date', hydration.updateTotalOunces);
-router.delete('/:date', hydration.deleteHydrationDay);
+// PATCH /entries/:date/hydration
+router.patch('/:date', updateTotalOunces)
 
-export default router;
+export default router

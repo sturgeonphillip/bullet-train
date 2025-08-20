@@ -41,7 +41,7 @@ app.use(
   })
 )
 
-app.use('/entry', entryRoutes)
+app.use('/entries', entryRoutes)
 app.use('/list', listRoutes)
 app.use('/errands', errandRoutes)
 app.use('/today', todayRoutes)
@@ -76,7 +76,7 @@ app.post('/draft', async (req: Request, res: Response) => {
       date: Date.now(),
       routines: newRoutine,
     }
-    // get datapath before hitting create -> const dataPath = path.join(__dirname, '');
+    // get dataPath before hitting create -> const dataPath = path.join(__dirname, '');
 
     await fs.writeFile(
       dataPath,
@@ -124,10 +124,3 @@ process.on('SIGINT', async () => {
     process.exitCode = 0
   })
 })
-
-// dist, node_modules, .attic, .git, db, issuesToSolve.txt, intended-recap.tsx, typesList.ts, revising.d.ts
-
-// isoDateKey
-// yesterdayDateKey
-// isValidLogDate
-// getTodayKey
