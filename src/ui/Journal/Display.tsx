@@ -1,7 +1,7 @@
 import { useState, useEffect, FormEvent } from 'react'
-import { EntryProps, AdjacentListsResultProps } from '../../types/appTypes'
+import { EntryProps, AdjacentListResultProps } from '../../types/appTypes'
 import { WizardStateEnum } from '../../types/enums'
-import { getUTCDateKey } from '../../utils/dateUtils'
+import { getTodayKey } from '../../utils/dateMethods'
 import { apiClient } from './operations/apiClient'
 import { getAdjacentLists } from './operations/adjacentLists'
 import {
@@ -12,14 +12,14 @@ import EntryShape from './EntryShape'
 import MissingShape from './MissingShape'
 import OptionsShape from './OptionsShape'
 
-const DisplayEntry = () => {
-  const [entryDate, setEntryDate] = useState(getUTCDateKey())
+const Display = () => {
+  const [entryDate, setEntryDate] = useState(getTodayKey())
   const [entry, setEntry] = useState<EntryProps | null>(null)
   const [wizard, setWizard] = useState<WizardStateEnum>(
     WizardStateEnum.SHOW_ENTRY
   )
   const [adjacentLists, setAdjacentLists] =
-    useState<AdjacentListsResultProps | null>(null)
+    useState<AdjacentListResultProps | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -30,7 +30,7 @@ const DisplayEntry = () => {
     try {
       const todayEntry = await fetchOrCreateTodayEntry()
       setEntry(todayEntry)
-      setEntryDate(getUTCDateKey())
+      setEntryDate(getTodayKey())
       setWizard(WizardStateEnum.SHOW_ENTRY)
     } catch (err) {
       setError("Failed to load today's entry")
@@ -179,4 +179,4 @@ const DisplayEntry = () => {
   )
 }
 
-export default DisplayEntry
+export default Display

@@ -3,7 +3,7 @@ import { Dispatch, SetStateAction } from 'react'
 import { WizardStateEnum } from './enums'
 
 /** UI-bound types (specific to frontend) */
-export interface AdjacentListsResultProps {
+export interface AdjacentListResultProps {
   before: {
     date: string
     routines: string[]
@@ -23,7 +23,7 @@ export interface EntryShapeProps {
 
 export interface OptionsShapeProps {
   inputDate: string
-  candidates: AdjacentListsResultProps
+  candidates: AdjacentListResultProps
   wizard: WizardStateEnum
   setWizard: Dispatch<SetStateAction<WizardStateEnum>>
   onCreateEntry: (routines: string[]) => void

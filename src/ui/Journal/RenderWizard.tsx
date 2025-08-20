@@ -4,10 +4,17 @@ import DisplayMissing from './DisplayMissing'
 import DisplayListOption from './DisplayListOption'
 
 const RenderWizard = () =>
-  // loading?: unknown, // React.SetStateAction,
-  // wizard?: unknown, // React.SetStateAction
-  // entry
-  // entry
+  /**
+   * loading
+   * wizard
+   * entryDate
+   * entry
+   * setEntry
+   * handleMissingEntry
+   * adjacentLists
+   * setWizard
+   * handleCreateEntry
+   */
   {
     if (loading) {
       return <div className='loading'>Loading...</div>
