@@ -3,7 +3,7 @@ import Form from './Form'
 import Errand from './Errand'
 import { ErrandProps } from '../../types/appTypes'
 // TODO: use in requestErrands function
-import { ONE_DAY, isOlderThan } from './filterErrands'
+import { ONE_DAY } from './filterErrands'
 
 const Display = () => {
   const [errands, setErrands] = useState<ErrandProps[]>([])

@@ -8,7 +8,7 @@ import { handleError } from '../../../utils/errorHandler'
 import { sortEntries } from '../../../utils/sortEntries'
 import { getTodayKey } from '../../../utils/dateMethods'
 import { EntryProps, RoutineProps } from '../../../types/appTypes'
-import { createEntry } from '../../../assets/assets'
+import { createEntry } from '../../../lib/factories'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)

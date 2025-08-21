@@ -60,6 +60,26 @@ export const updateEntry = async (req: Request, res: Response) => {
   }
 }
 
+// GET /entries/:date/hydration - specific hydration request
+export const getEntryHydration = async (req: Request, res: Response) => {
+  const dateKey = req.params.date
+
+  try {
+    const entry = await entryService.getEntry(dateKey)
+
+    if (!entry) {
+      return res.status(404).json({ message: 'Entry not found.' })
+    }
+
+    const hydration = entry.hydration
+
+    res.status(200).json(hydration)
+  } catch (err) {
+    // TODO: Incorporate into a solution for when there's no entry. If there's no entry, there's no water data, and vice versa.
+    handleError(err, res, 'Error fetching hydration data.')
+  }
+}
+
 // PATCH /entries/:date/hydration - specific hydration endpoint
 export const updateEntryHydration = async (req: Request, res: Response) => {
   const dateKey = req.params.date
@@ -81,7 +101,7 @@ export const updateEntryHydration = async (req: Request, res: Response) => {
  * TODO:
  * [ ] DELETE entries method
  * [ ] add routines for new entry when creating one
- * [ ] date issue
+ * [x] date issue
  * [x] id -> uuid
  * [ ] shape of hydration (include goal & adjust 'totalOunces' to 'totalOz')
  * [ ] fix hydration routes

@@ -7,7 +7,7 @@ import { getAdjacentLists } from './operations/adjacentLists'
 import {
   fetchOrCreateTodayEntry,
   createEntryFromRoutines,
-} from './operations/entryOperations'
+} from '../../lib/entryClientOperations'
 import EntryShape from './EntryShape'
 import MissingShape from './MissingShape'
 import OptionsShape from './OptionsShape'

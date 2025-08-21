@@ -1,8 +1,8 @@
-import { EntryProps } from '../../../types/appTypes'
-import { apiClient, ApiError } from './apiClient'
-import { createEntry } from './routineUtils'
-import { getAdjacentLists } from './adjacentLists'
-import { getTodayKey } from '../../../utils/dateMethods'
+import { EntryProps } from '../types/appTypes'
+import { apiClient, ApiError } from '../ui/Journal/operations/apiClient'
+import { createEntry } from './factories'
+import { getAdjacentLists } from '../ui/Journal/operations/adjacentLists'
+import { getTodayKey } from '../utils/dateMethods'
 
 export async function fetchOrCreateTodayEntry(): Promise<EntryProps | null> {
   try {

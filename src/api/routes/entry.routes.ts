@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import {
   getEntry,
+  getEntryHydration,
   createEntry,
   updateEntry,
   updateEntryHydration,
@@ -16,6 +17,9 @@ router.post('/:date', createEntry)
 
 // PATCH /entries/:date - update an entry
 router.patch('/:date', updateEntry)
+
+// GET /entries/:date/hydration - get hydration for specific entry
+router.get('/:date/hydration', getEntryHydration)
 
 // PATCH /entries/:date/hydration - update hydration only
 router.patch('/:date/hydration', updateEntryHydration)
