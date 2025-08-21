@@ -35,7 +35,8 @@ export function createRoutine(name: string): RoutineProps {
     id: uuid(),
     name,
     complete: false,
-    timestamp: Date.now(),
+    // change to Date.now() when completed
+    timestamp: 0,
   }
 }
 

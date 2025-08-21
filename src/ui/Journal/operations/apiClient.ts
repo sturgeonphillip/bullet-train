@@ -54,7 +54,7 @@ class ApiClient {
       return await this.request<EntryProps>(`/entries/${date}`)
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
-        return null // entry doesn't exist, which is valid
+        return null // entry doesn't exist, which is technically valid
       }
       throw err
     }
