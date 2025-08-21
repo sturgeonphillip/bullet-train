@@ -1,12 +1,12 @@
 import { Dispatch, SetStateAction } from 'react'
-import { EntryProps, ListProps } from '../types'
-import { createEntry } from './fixFunctions'
-import { getUTCDateKey } from '../../../utils/dateUtils'
+import { EntryProps, RoutineListHistoryProps } from '../../../types/appTypes'
+import { createEntry } from '../../../lib/factories'
+import { getTodayKey } from '../../../utils/dateMethods'
 
 export async function loadToday(entryDate?: string) {
-  const today = entryDate ?? getUTCDateKey()
+  const today = entryDate ?? getTodayKey()
   try {
-    const res = await fetch(`http://localhost:3001/entry/${today}`)
+    const res = await fetch(`http://localhost:3001/entries/${today}`)
 
     if (!res.ok) {
       console.log(`Error request for ${today} on loadToday function.`)
@@ -31,7 +31,7 @@ export async function loadToday(entryDate?: string) {
 
 // build a new entry for today
 export async function buildTodayEntry(todayInput: string) {
-  let storedLists: ListProps = {}
+  let storedLists: RoutineListHistoryProps = {}
 
   // TODO: move logic of getting yesterday's entries to the server and just return the most recent entries
   try {
@@ -55,7 +55,7 @@ export async function buildTodayEntry(todayInput: string) {
 
   const todayList = storedLists[lastList]
 
-  return createEntry(todayList, todayInput)
+  return createEntry(todayList.routineNames, todayInput)
 }
 
 // post new entry to the db
@@ -69,7 +69,7 @@ export async function postTodayEntry(todayDate: string, entry: EntryProps) {
   }
   try {
     const response = await fetch(
-      `http://localhost:3001/entry/${todayDate}`,
+      `http://localhost:3001/entries/${todayDate}`,
       options
     )
 
@@ -95,7 +95,7 @@ export async function createEntryForToday(todayDate: string) {
 
   try {
     const response = await fetch(
-      `http://localhost:3001/entry/${todayDate}`,
+      `http://localhost:3001/entries/${todayDate}`,
       options
     )
     if (!response.ok) {
@@ -114,7 +114,7 @@ export async function fetchOrCreateTodayEntry(
   entryDate: string,
   setEntry: Dispatch<SetStateAction<EntryProps | null>>
 ) {
-  const today = entryDate ?? getUTCDateKey()
+  const today = entryDate ?? getTodayKey()
   const data = await loadToday(today)
 
   if (data) {
@@ -127,43 +127,3 @@ export async function fetchOrCreateTodayEntry(
     }
   }
 }
-
-/**
- * 
- "2024-05-13": {
-    "id": "33c333c6-ada3-4b1b-97e3-38adacc35831",
-    "date": "2024-05-13",
-    "routines": [
-      {
-        "id": "d57196a6-5831-443e-9813-2cf11ee32c6a",
-        "name": "Pray",
-        "complete": false,
-        "timestamp": 0
-      },
-      {
-        "id": "986a7c4f-669e-4d4d-9b63-cbc5b6c1e3df",
-        "name": "Walk Dogs",
-        "complete": false,
-        "timestamp": 0
-      },
-      {
-        "id": "3c87230a-b4de-4540-9d46-4931c82bbe2e",
-        "name": "Code",
-        "complete": false,
-        "timestamp": 0
-      },
-      {
-        "id": "57ce5060-eac1-42ac-a5ef-e0184ed488dc",
-        "name": "Row",
-        "complete": false,
-        "timestamp": 0
-      },
-      {
-        "id": "91fc2382-a30d-4960-9ac1-5864c6ab3beb",
-        "name": "Fix Fetch Calls",
-        "complete": false,
-        "timestamp": 0
-      }
-    ]
-  }
- */
