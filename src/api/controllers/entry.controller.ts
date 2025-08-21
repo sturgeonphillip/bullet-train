@@ -3,7 +3,62 @@ import { Request, Response } from 'express'
 import { entryService } from '../services/entryService'
 import { handleError } from '../../utils/errorHandler'
 
-// GET /entries/:date
+// GET /entries/:date/hydration - specific hydration request
+export const getEntryHydration = async (req: Request, res: Response) => {
+  const dateKey = req.params.dateKey
+  try {
+    const entry = await entryService.getEntry(dateKey)
+
+    if (!entry) {
+      return res.status(404).json({ message: 'Entry not found.' })
+    }
+
+    const hydration = entry.hydration
+
+    res.status(200).json(hydration)
+  } catch (err) {
+    // TODO: incorpororate into a solution without an existing entry. If no entry, no water data, and vice versa.
+    handleError(err, res, 'Error fetching hydration data.')
+  }
+}
+
+// PATCH /entries/:date/hydration - specific hydration endpoint
+export const updateEntryHydration = async (req: Request, res: Response) => {
+  console.log('=== updateEntryHydration called ===')
+  console.log('req.params:', req.params)
+  console.log('req.body:', req.body)
+
+  const dateKey = req.params.date
+  const { totalOz } = req.body
+
+  try {
+    console.log('dateKey:', dateKey)
+    console.log('totalOz:', totalOz, 'type:', typeof totalOz)
+
+    if (typeof totalOz !== 'number' || totalOz < 0) {
+      console.log('Validation failed: totalOz must be >= 0')
+      return res.status(400).json({ message: 'totalOz must be >= 0' })
+    }
+
+    console.log('About to call entryService.updateHydration...')
+
+    const entry = await entryService.updateHydration(dateKey, totalOz)
+    console.log('entryService.updateHydration returned:', entry)
+
+    const response = { hydration: entry.hydration }
+    console.log('Sending response:', response)
+  } catch (err) {
+    console.error('=== ERROR in updateEntryHydration ===')
+    console.error('Error details:', err)
+    console.error(
+      'Stack trace:',
+      err instanceof Error ? err.stack : 'No stack trace.'
+    )
+    handleError(err, res, 'Error updating hydration.')
+  }
+}
+
+// GET /entries/:date/
 export const getEntry = async (req: Request, res: Response) => {
   const dateKey = req.params.date
 
@@ -61,7 +116,7 @@ export const updateEntry = async (req: Request, res: Response) => {
 }
 
 // GET /entries/:date/hydration - specific hydration request
-export const getEntryHydration = async (req: Request, res: Response) => {
+export const getEntryHydration2 = async (req: Request, res: Response) => {
   const dateKey = req.params.date
 
   try {
@@ -81,7 +136,7 @@ export const getEntryHydration = async (req: Request, res: Response) => {
 }
 
 // PATCH /entries/:date/hydration - specific hydration endpoint
-export const updateEntryHydration = async (req: Request, res: Response) => {
+export const updateEntryHydration2 = async (req: Request, res: Response) => {
   const dateKey = req.params.date
   const { totalOz } = req.body
 

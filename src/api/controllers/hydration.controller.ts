@@ -14,9 +14,9 @@ export const updateTotalOunces = async (req: Request, res: Response) => {
     }
 
     // use the entryService to update hydration
-    const entry = await entryService.updateEntryHydration(dateKey, totalOz)
+    const entry = await entryService.updateHydration(dateKey, totalOz)
 
-    res.status(200).json(entry.hydration)
+    res.status(200).json({ hydration: entry.hydration })
   } catch (err) {
     handleError(err, res, 'Error updating hydration total.')
   }

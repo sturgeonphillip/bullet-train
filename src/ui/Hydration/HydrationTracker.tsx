@@ -21,15 +21,19 @@ export const HydrationTracker = () => {
           `http://localhost:3001/entries/${todayKey}/hydration`
         )
 
-        if (!res.ok) return
+        if (!res.ok) {
+          console.log('Failed to fetch hydration data, status:', res.status)
+        } else {
+          const data = await res.json()
+          console.log('HYDRO DATA!', data)
 
-        const data = await res.json()
-        setHydration(
-          data.hydration ?? {
-            totalOz: 0,
-            goal: HYDRATION.DEFAULT_GOAL,
+          if (data.hydration) {
+            setHydration({
+              totalOz: data.hydration.totalOz || 0,
+              goal: data.hydration.goal || HYDRATION.DEFAULT_GOAL,
+            })
           }
-        )
+        }
       } catch (err) {
         console.error('Failed to load hydration data:', err)
       }

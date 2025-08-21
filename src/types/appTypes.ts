@@ -54,7 +54,7 @@ export interface EntryProps {
   date: string
   hydration?: HydrationProps
   notes?: string | NoteProps
-  routines: RoutineProps[]
+  routines: RoutineProps[] // | any[](?)
 }
 
 /** Entry is stored in db by date (or dateKey) */
