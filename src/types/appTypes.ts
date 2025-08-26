@@ -3,7 +3,7 @@ import { Dispatch, SetStateAction } from 'react'
 import { WizardStateEnum } from './enums'
 
 /** UI-bound types (specific to frontend) */
-export interface AdjacentListResultProps {
+export interface AdjacentListsResultProps {
   before: {
     date: string
     routines: string[]

@@ -1,5 +1,5 @@
 import {
-  AdjacentListResultProps,
+  AdjacentListsResultProps,
   RoutineListHistoryProps,
 } from '../../../types/appTypes'
 import { apiClient, ApiError } from './apiClient'
@@ -7,7 +7,7 @@ import { apiClient, ApiError } from './apiClient'
 function findAdjacentDates(
   inputDate: string,
   routineListHistory: RoutineListHistoryProps
-): AdjacentListResultProps {
+): AdjacentListsResultProps {
   const inputTime = new Date(inputDate).getTime()
   const sortedDates = Object.keys(routineListHistory)
     // only consider dates with tasks/routines
@@ -58,7 +58,7 @@ function findAdjacentDates(
 
 export async function getAdjacentLists(
   inputDate: string
-): Promise<AdjacentListResultProps> {
+): Promise<AdjacentListsResultProps> {
   try {
     const listData = await apiClient.fetchLists()
     return findAdjacentDates(inputDate, listData)

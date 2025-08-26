@@ -1,5 +1,5 @@
 import { useState, useEffect, FormEvent } from 'react'
-import { EntryProps, AdjacentListResultProps } from '../../types/appTypes'
+import { EntryProps, AdjacentListsResultProps } from '../../types/appTypes'
 import { WizardStateEnum } from '../../types/enums'
 import { getTodayKey } from '../../utils/dateMethods'
 import { apiClient } from './operations/apiClient'
@@ -19,7 +19,7 @@ const Display = () => {
     WizardStateEnum.SHOW_ENTRY
   )
   const [adjacentLists, setAdjacentLists] =
-    useState<AdjacentListResultProps | null>(null)
+    useState<AdjacentListsResultProps | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
