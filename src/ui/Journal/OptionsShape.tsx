@@ -1,5 +1,6 @@
 import { OptionsShapeProps } from '../../types/appTypes'
 import { WizardStateEnum } from '../../types/enums'
+
 const OptionsShape = ({
   inputDate,
   candidates,

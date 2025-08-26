@@ -1,4 +1,5 @@
 import { RoutineProps } from '../../types/appTypes'
+
 const Routine = ({ id, name, complete, onComplete }: RoutineProps) => {
   const handleToggle = () => {
     if (onComplete) {

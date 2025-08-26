@@ -5,6 +5,7 @@ import { debouncePatchTotalOunces } from './debouncer/patchTotalOunces'
 import { getTodayKey } from '../../utils/dateMethods'
 import { HydrationProps } from '../../types/appTypes'
 import { HYDRATION } from '../../types/enums'
+import CeruleanBottle from '../../assets/cerulean-nalgene-sketch.svg'
 
 export const HydrationTracker = () => {
   const [hydration, setHydration] = useState<HydrationProps>({
@@ -98,7 +99,9 @@ export const HydrationTracker = () => {
               key={i}
               className='bottle-tally-icon'
             >
+              <p>bottle!</p>
               {/* place icon here */}
+              <CeruleanBottle />
             </span>
           ))}
         </div>

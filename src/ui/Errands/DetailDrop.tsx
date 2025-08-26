@@ -31,7 +31,7 @@ export const DetailDrop = ({
 
   return (
     <>
-      <div className='detail-container-divk'>
+      <div className='detail-container-div'>
         <table className='table-b'>
           <tbody>
             <tr>
