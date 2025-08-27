@@ -2,6 +2,7 @@ import { Request, Response } from 'express'
 // import { v4 as uuid } from 'uuid'
 import { entryService } from '../services/entryService'
 import { handleError } from '../../utils/errorHandler'
+import { HYDRATION } from '../../types/enums'
 
 // GET /entries/:date/hydration - specific hydration request
 export const getEntryHydration = async (req: Request, res: Response) => {
@@ -9,11 +10,10 @@ export const getEntryHydration = async (req: Request, res: Response) => {
   try {
     const entry = await entryService.getEntry(dateKey)
 
-    if (!entry) {
-      return res.status(404).json({ message: 'Entry not found.' })
+    const hydration = entry?.hydration ?? {
+      totalOz: 0,
+      goal: HYDRATION.DEFAULT_GOAL,
     }
-
-    const hydration = entry.hydration
 
     res.status(200).json(hydration)
   } catch (err) {

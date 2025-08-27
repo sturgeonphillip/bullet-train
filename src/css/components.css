@@ -405,3 +405,9 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   color: #1dcaca;
   font-size: 1rem;
 }
+
+.bottle-tally-icon {
+  /* height: 4rem; */
+  margin: -15px;
+  background: transparent;
+}

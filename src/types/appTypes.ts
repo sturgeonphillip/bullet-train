@@ -23,7 +23,7 @@ export interface EntryShapeProps {
 
 export interface OptionsShapeProps {
   inputDate: string
-  candidates: AdjacentListResultProps
+  candidates: AdjacentListsResultProps
   wizard: WizardStateEnum
   setWizard: Dispatch<SetStateAction<WizardStateEnum>>
   onCreateEntry: (routines: string[]) => void
@@ -66,6 +66,11 @@ export interface EntriesArchiveProps {
 export interface HydrationProps {
   goal?: number
   totalOz: number
+}
+
+export interface BottleTallyProps
+  extends React.ImgHTMLAttributes<HTMLImageElement> {
+  size?: number | string
 }
 
 // TODO: save for future - how will I integrate this (if at all?)
