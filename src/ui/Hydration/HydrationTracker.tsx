@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import * as Slider from '@radix-ui/react-slider'
 import { debouncePatchTotalOunces } from './debouncer/patchTotalOunces'
 import { getTodayKey } from '../../utils/dateMethods'
@@ -16,6 +16,8 @@ export const HydrationTracker = () => {
 
   // current bottle slider
   const [currentBottleOz, setCurrentBottleOz] = useState(0)
+
+  const resetTimeoutRef = useRef<number | null>(null)
 
   // load hydration for today
   useEffect(() => {
@@ -41,48 +43,44 @@ export const HydrationTracker = () => {
     loadData()
   }, [todayKey])
 
-  // const handleSliderChange = (newOz: number) => {
-  //   setCurrentBottleOz(newOz)
-
-  //   setHydration((prev) => {
-  //     const completedBottles = Math.floor(prev.totalOz / HYDRATION.BOTTLE_SIZE)
-  //     const newTotal = completedBottles * HYDRATION.BOTTLE_SIZE + newOz
-
-  //     debouncePatchTotalOunces(todayKey, newTotal)
-
-  //     return { ...prev, totalOz: newTotal }
-  //   })
-  // }
-
+  // live movement: just update
   const handleSliderChange = (newOz: number) => {
+    if (resetTimeoutRef.current) {
+      clearTimeout(resetTimeoutRef.current)
+      resetTimeoutRef.current = null
+    }
+
+    setCurrentBottleOz(newOz)
+  }
+
+  // commit on release: update totals
+  // if at full, delay reset a bit
+  const handleSliderCommit = (newOz: number) => {
     setCurrentBottleOz(newOz)
 
     setHydration((prev) => {
-      const totalBefore = prev.totalOz
-      const completedBottles = Math.floor(totalBefore / HYDRATION.BOTTLE_SIZE)
+      const completedBottles = Math.floor(prev.totalOz / HYDRATION.BOTTLE_SIZE)
+      const newTotal = completedBottles * HYDRATION.BOTTLE_SIZE + newOz
 
-      // calculate new total with this slider input
-      let newTotal = completedBottles * HYDRATION.BOTTLE_SIZE + newOz
-
-      // if user exceeds bottle size, cap it at the next bottle boundary
-      if (newTotal > (completedBottles + 1) * HYDRATION.BOTTLE_SIZE) {
-        newTotal = (completedBottles + 1) * HYDRATION.BOTTLE_SIZE
+      if (newOz >= HYDRATION.BOTTLE_SIZE) {
+        // delay the reset so slider visually sits at max
+        setTimeout(() => {
+          setCurrentBottleOz(0)
+        }, 200)
       }
-
       debouncePatchTotalOunces(todayKey, newTotal)
       return { ...prev, totalOz: newTotal }
     })
   }
 
-  // reset slider of current bottle total
+  // cleanup on unmount
   useEffect(() => {
-    if (
-      hydration.totalOz !== 0 &&
-      hydration.totalOz % HYDRATION.BOTTLE_SIZE === 0
-    ) {
-      setCurrentBottleOz(0)
+    return () => {
+      if (resetTimeoutRef.current) {
+        clearTimeout(resetTimeoutRef.current)
+      }
     }
-  }, [hydration.totalOz])
+  }, [])
 
   const completedBottles = Math.floor(hydration.totalOz / HYDRATION.BOTTLE_SIZE)
 
@@ -103,7 +101,8 @@ export const HydrationTracker = () => {
           value={[currentBottleOz]}
           min={0}
           max={HYDRATION.BOTTLE_SIZE}
-          onValueChange={(val) => handleSliderChange(val[0])}
+          onValueChange={([val]) => handleSliderChange(val)}
+          onValueCommit={([val]) => handleSliderCommit(val)}
         >
           <Slider.Track
             id='track'
@@ -124,18 +123,6 @@ export const HydrationTracker = () => {
               key={i}
               className='bottle-tally-icon'
             >
-              {/* // <img
-            //   key={i}
-            //   className='bottle-tally-icon'
-            //   src={CeruleanBottle}
-            //   alt='bottle'
-            // /> */}
-              {/* <CeruleanBottle /> */}
-              {/* <img
-                className='bottle-tally-icon'
-                src={CeruleanBottle}
-                alt='bottle'
-              /> */}
               <BottleTally
                 size={50}
                 className='tally-icon'
@@ -155,11 +142,3 @@ export const HydrationTracker = () => {
     </div>
   )
 }
-
-/**
- * FLOW:
- * user moves the slider -> currentBottleOz updates -> totalOz updates
- *
- *  When totalOz hits a multiple of BOTTLE_SIZE the use effect triggers -> slider reset to 0 automatically
- *
- */
