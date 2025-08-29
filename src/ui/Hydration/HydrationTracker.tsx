@@ -4,7 +4,7 @@ import { debouncePatchTotalOunces } from './debouncer/patchTotalOunces'
 import { getTodayKey } from '../../utils/dateMethods'
 import { HydrationProps } from '../../types/appTypes'
 import { HYDRATION } from '../../types/enums'
-import { BottleTally } from './BottleTally'
+import { BottleCounter } from './BottleCounter'
 
 export const HydrationTracker = () => {
   const todayKey = getTodayKey()
@@ -138,17 +138,14 @@ export const HydrationTracker = () => {
         </Slider.Root>
 
         <div className='hydration-tally'>
-          {Array.from({ length: completedBottles }).map((_, i) => (
-            <span
-              key={i}
-              className='bottle-tally-icon'
-            >
-              <BottleTally
-                size={50}
-                className='tally-icon'
-              />
-            </span>
-          ))}
+          <BottleCounter
+            dateKey={todayKey}
+            dailyTotalOz={hydration.totalOz}
+            setDailyTotalOz={(total) =>
+              setHydration((prev) => ({ ...prev, totalOz: total }))
+            }
+            completed={completedBottles}
+          />
         </div>
 
         <div className='current-oz'>

@@ -68,6 +68,14 @@ export interface HydrationProps {
   totalOz: number
 }
 
+export interface BottleCounterProps {
+  dateKey: string
+  dailyTotalOz: number
+  setDailyTotalOz: (oz: number) => void
+  bottleSize?: number
+  completed: number
+}
+
 export interface BottleTallyProps
   extends React.ImgHTMLAttributes<HTMLImageElement> {
   size?: number | string

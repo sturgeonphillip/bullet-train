@@ -56,7 +56,6 @@ const Display = () => {
       }
 
       console.log(`Errand ${errandToUpdate.name.toUpperCase()} was updated.`)
-
       console.log(JSON.parse(JSON.stringify(errandToUpdate)))
     } catch (err) {
       console.error(`Error when updating errands: ${err}`)
@@ -72,7 +71,6 @@ const Display = () => {
     }
 
     const errandIndex = errands.findIndex((errand) => errand.id === id)
-
     if (errandIndex === -1) {
       console.error(`Errand with id ${id} is not found.`)
       return
@@ -89,7 +87,6 @@ const Display = () => {
       const options = {
         method: 'DELETE',
       }
-
       const res = await fetch(`http://localhost:3001/errands/${id}`, options)
 
       if (!res.ok) {
@@ -97,7 +94,6 @@ const Display = () => {
           `Failed to delete errand from database. Status code: ${res.status}`
         )
       }
-
       console.log(`Errand ${errandToDelete.name.toUpperCase()} was deleted.`)
     } catch (err) {
       console.log(err)
