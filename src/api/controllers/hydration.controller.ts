@@ -2,7 +2,6 @@ import { Request, Response } from 'express'
 import { entryService } from '../services/entryService'
 import { handleError } from '../../utils/errorHandler'
 
-// PATCH /hydration/:date
 export const updateTotalOunces = async (req: Request, res: Response) => {
   const dateKey = req.params.date
   const { totalOz } = req.body

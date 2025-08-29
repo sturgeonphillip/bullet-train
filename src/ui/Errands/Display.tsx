@@ -108,8 +108,6 @@ const Display = () => {
   }
 
   useEffect(() => {
-    console.log('Requesting Errands...')
-
     requestErrands()
   }, [])
 
@@ -140,11 +138,9 @@ const Display = () => {
   const HIDE_COMPLETED_AFTER_TIME = ONE_DAY
 
   const now = Date.now()
-  console.log('ERRANDS:', errands)
   const visibleErrands = errands.filter((errand) => {
     if (!errand.complete) return true
-
-    if (!errand.timeExecuted) return true
+    if (!errand.timeExecuted || errand.timeExecuted === 0) return true
 
     const timeSinceExecuted = now - errand.timeExecuted
     if (timeSinceExecuted < HIDE_COMPLETED_AFTER_TIME) {
@@ -152,7 +148,6 @@ const Display = () => {
     }
   })
 
-  console.log('VISIBLE:', visibleErrands)
   return (
     <>
       <div className='errands-container'>

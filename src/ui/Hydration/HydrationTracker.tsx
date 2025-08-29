@@ -30,9 +30,15 @@ export const HydrationTracker = () => {
         if (!res.ok) {
           console.log('Failed to fetch hydration data:', res.status)
           setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
+          setCurrentBottleOz(0)
         } else {
           const data = await res.json()
+
           setHydration(data ?? { totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
+
+          if (data?.totalOz) {
+            setCurrentBottleOz(data.totalOz % HYDRATION.BOTTLE_SIZE)
+          }
         }
       } catch (err) {
         console.error('Failed to load hydration data:', err)
@@ -54,7 +60,6 @@ export const HydrationTracker = () => {
   }
 
   // commit on release: update totals
-  // if at full, delay reset a bit
   const handleSliderCommit = (newOz: number) => {
     setCurrentBottleOz(newOz)
 
@@ -63,13 +68,28 @@ export const HydrationTracker = () => {
       const newTotal = completedBottles * HYDRATION.BOTTLE_SIZE + newOz
 
       if (newOz >= HYDRATION.BOTTLE_SIZE) {
-        // delay the reset so slider visually sits at max
+        // if full, briefly delay reset, allowing slider to be visually at max
         setTimeout(() => {
           setCurrentBottleOz(0)
         }, 200)
       }
-      debouncePatchTotalOunces(todayKey, newTotal)
-      return { ...prev, totalOz: newTotal }
+
+      /** optimistic update */
+      const oldTotal = prev.totalOz
+      const optimisticHydration = { ...prev, totalOz: newTotal }
+
+      debouncePatchTotalOunces(todayKey, newTotal).catch((err) => {
+        console.error('PATCH failed, reverting:', err)
+
+        // revert both states
+        setHydration((prevHydration) => ({
+          ...prevHydration,
+          totalOz: oldTotal,
+        }))
+        setCurrentBottleOz(oldTotal % HYDRATION.BOTTLE_SIZE)
+      })
+
+      return optimisticHydration
     })
   }
 

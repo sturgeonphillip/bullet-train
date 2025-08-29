@@ -1,12 +1,6 @@
 import { debounceAsync } from './debounceAsync'
 
-const patchTotalOunces = async (
-  dateKey: string,
-  total: number,
-  i: number = 1
-) => {
-  console.log('patchTotalOunces!', i)
-
+const patchTotalOunces = async (dateKey: string, total: number) => {
   try {
     const res = await fetch(
       `http://localhost:3001/entries/${dateKey}/hydration`,

@@ -14,7 +14,6 @@ class EntryService {
   private async ensureDbExists(): Promise<void> {
     try {
       await fs.access(DB_PATH)
-      console.log('DB file exists at:', DB_PATH)
     } catch {
       console.log('Creating DB file at:', DB_PATH)
 
@@ -28,7 +27,6 @@ class EntryService {
 
   async getEntries(): Promise<EntriesArchiveProps> {
     try {
-      console.log('getEntries: Reading from: ', DB_PATH)
       await this.ensureDbExists()
       const data = await fs.readFile(DB_PATH, 'utf-8')
       return JSON.parse(data) || {}
@@ -117,10 +115,11 @@ class EntryService {
       } else {
         console.log('Updating existing entry for dateKey:', dateKey)
         console.log('Existing entry: ', entries[dateKey])
+
         entries[dateKey].hydration = {
-          goal: HYDRATION.DEFAULT_GOAL,
           ...(entries[dateKey].hydration || {}),
           totalOz,
+          goal: HYDRATION.DEFAULT_GOAL,
         }
       }
 
