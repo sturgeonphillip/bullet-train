@@ -5,19 +5,58 @@
   place-items: center;
   width: 100%;
   text-align: center;
-  letter-spacing: 2px;
-  /* font-family: 'Alumni', sans-serif; */
+  letter-spacing: 1px;
+  font-family: 'Exo 2';
+  font-style: italic;
+  margin-bottom: 1.5rem;
 }
 
 .title-container a {
   width: 100%;
-  font-size: 5rem;
+  font-size: 2.5rem;
   font-weight: 600;
   color: var(--wash);
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   display: inline-block;
   text-transform: uppercase;
   transform: scaleX(0.77);
+}
+
+/* tablet */
+@media (min-width: 576px) {
+  .title-container a {
+    font-size: 3.5rem;
+    letter-spacing: 3px;
+  }
+}
+
+/* desktop */
+@media (min-width: 1024px) {
+  .title-container a {
+    font-size: 5rem;
+  }
+}
+
+.time-date-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* specific */
+  align-items: center;
+  color: var(--metal);
+  width: 100%;
+  gap: 0.25rem; /* specific */
+}
+
+/* show side-by-side on larger screens */
+@media (min-width: 480px) {
+  .time-date-container {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .separator {
+    display: block;
+  }
 }
 
 .title-container {
@@ -63,6 +102,7 @@
   min-width: 80px;
 }
 
+/* TODO: delete?
 .date-container {
   display: flex;
   justify-content: center;
@@ -70,19 +110,21 @@
   overflow: hidden;
   white-space: nowrap;
   min-width: 100px;
-}
+}*/
 
 .clock-time,
 .clock-date {
   font-size: 1rem;
 }
 
+/* TODO: delete? 
 .formatted-day {
   font-size: 1rem;
-  /* color: var(--wash); */
+  /* color: var(--wash); 
   font-weight: 600;
   letter-spacing: 1px;
 }
+*/
 
 .separator {
   font-size: 1rem;
@@ -410,4 +452,6 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   /* height: 4rem; */
   margin: -15px;
   background: transparent;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
 }

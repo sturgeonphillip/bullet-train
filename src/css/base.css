@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap');
 
-@import url('https://c.webfontfree.com/c.js?f=WatchtowerAcademy');
+@import url('https://db.onlinewebfonts.com/c/6702db4f71bea9c3f5352cf71a123452?family=Watchtower+Academy');
 
 /* reset + shared element styles */
 :root {
@@ -19,12 +19,14 @@
 }
 
 body {
-  margin: 2rem;
+  margin: 1rem;
   display: flex;
   flex-direction: column;
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+
+  font-size: calc(var(--font-md) * var(--font-scale-mobile));
 }
 
 a {
@@ -37,11 +39,6 @@ a {
 a:hover {
   color: var(--river);
   font-weight: 500;
-}
-
-/* TODO: find place for individual classes */
-.bt-title {
-  color: var(--flushya);
 }
 
 a:visited {
@@ -82,6 +79,21 @@ img {
   margin: 20px;
 }
 
+/* tablet */
+@media (min-width: 768px) {
+  body {
+    margin: 2rem;
+    font-size: calc(var(--font-md) * var(--font-scale-tablet));
+  }
+}
+
+/* desktop */
+@media (min-width: 1024px) {
+  body {
+    font-size: calc(var(--font-md) * var(--font-scale-desktop));
+  }
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: var(--river);
@@ -98,11 +110,4 @@ img {
     border-color: var(--river);
     opacity: 0.65;
   }
-}
-
-.exo-2-use {
-  font-family: 'Exo 2', sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
 }

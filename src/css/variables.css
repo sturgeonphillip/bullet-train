@@ -90,4 +90,17 @@
   --bp-md: 768px;
   --bp-lg: 1024px;
   --bp-xl: 1280px;
+
+  /* touch-friendly sizes */
+  --touch-target: 44px;
+  --touch-target-small: 32px;
+
+  /* mobile-specific spacing */
+  --mobile-padding: 1rem;
+  --mobile-gap: 0.75;
+
+  /* font-scaling for mobile */
+  --font-scale-mobile: 0.875;
+  --font-scale-tablet: 1;
+  --font-scale-desktop: 1.125;
 }
