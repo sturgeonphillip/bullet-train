@@ -21,7 +21,7 @@ export const getEntryHydration = async (req: Request, res: Response) => {
 
     res.status(200).json(hydration)
   } catch (err) {
-    // TODO: incorpororate into a solution without an existing entry.
+    // TODO: incorporate into a solution without an existing entry.
     // If no entry, no water data (and vice versa).
     handleError(err, res, 'Error fetching hydration data.')
   }

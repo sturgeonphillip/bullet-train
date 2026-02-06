@@ -79,6 +79,8 @@ export interface BottleCounterProps {
 export interface BottleTallyProps
   extends React.ImgHTMLAttributes<HTMLImageElement> {
   size?: number | string
+  onRemove: () => void
+  completed: number
 }
 
 // TODO: save for future - how will I integrate this (if at all?)

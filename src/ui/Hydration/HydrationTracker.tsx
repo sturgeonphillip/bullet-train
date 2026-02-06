@@ -136,21 +136,21 @@ export const HydrationTracker = () => {
             className={`${currentBottleOz === 0 ? 'bottle-thumb-empty' : currentBottleOz === 32 ? 'bottle-thumb-full' : 'bottle-thumb-div'}`}
           />
         </Slider.Root>
+      </div>
 
-        <div className='hydration-tally'>
-          <BottleCounter
-            dateKey={todayKey}
-            dailyTotalOz={hydration.totalOz}
-            setDailyTotalOz={(total) =>
-              setHydration((prev) => ({ ...prev, totalOz: total }))
-            }
-            completed={completedBottles}
-          />
-        </div>
+      <div className='hydration-tally'>
+        <BottleCounter
+          dateKey={todayKey}
+          dailyTotalOz={hydration.totalOz}
+          setDailyTotalOz={(total) =>
+            setHydration((prev) => ({ ...prev, totalOz: total }))
+          }
+          completed={completedBottles}
+        />
+      </div>
 
-        <div className='current-oz'>
-          {currentBottleOz} / {HYDRATION.BOTTLE_SIZE} oz
-        </div>
+      <div className='current-oz'>
+        {currentBottleOz} / {HYDRATION.BOTTLE_SIZE} oz
       </div>
 
       <div className='total-oz'>
@@ -159,3 +159,10 @@ export const HydrationTracker = () => {
     </div>
   )
 }
+
+/**
+ * // TODO:
+ * fix bottle tally setup so delete button (X) is closer to icon
+ * move bottle metrics (0/32 oz, total 0/128 oz) to be side-by-side with bottle (all media sizes)
+ *
+ */

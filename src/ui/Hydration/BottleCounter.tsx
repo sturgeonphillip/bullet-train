@@ -1,7 +1,6 @@
 import { debouncePatchTotalOunces } from './debouncer/patchTotalOunces'
 import { BottleCounterProps } from '../../types/appTypes'
-/** get a minus icon */
-import { BottleTally } from './BottleTally'
+import { BottleTallyComponent } from './BottleTallyComponent'
 
 export const BottleCounter = ({
   dateKey,
@@ -15,36 +14,22 @@ export const BottleCounter = ({
   const handleRemoveBottle = () => {
     if (dailyTotalOz >= bottleSize) {
       const newTotal = dailyTotalOz - bottleSize
-
       setDailyTotalOz(newTotal)
       debouncePatchTotalOunces(dateKey, newTotal)
     }
   }
+
   return (
     <>
       <div className='tally-container'>
         {Array.from({ length: completedBottles }).map((_, i) => (
-          <span
-            key={i}
-            className='bottle-tally-icon'
-          >
-            <BottleTally
-              size={50}
-              className='tally-icon'
+          <div key={i}>
+            <BottleTallyComponent
+              onRemove={handleRemoveBottle}
+              completed={completedBottles}
             />
-          </span>
+          </div>
         ))}
-      </div>
-      <div className='delete-container'>
-        {completed > 0 && (
-          <button
-            onClick={handleRemoveBottle}
-            className='delete-tally-button'
-            title='remove one bottle'
-          >
-            X
-          </button>
-        )}
       </div>
     </>
   )

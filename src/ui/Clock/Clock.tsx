@@ -34,10 +34,8 @@ const Clock = () => {
         <div className='time-date-container'>
           <div className='time-container'>
             <span className='clock-time'>{time.format('HH:mm:ss')}</span>
-          </div>
 
-          <span className='separator'> | </span>
-          <div className='date-container'>
+            <span className='separator'> | </span>
             <span className='clock-date'>{formattedDate}</span>
           </div>
         </div>
