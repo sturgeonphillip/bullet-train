@@ -1,7 +1,9 @@
-import { WizardStateEnum } from '../../types/enums'
+/** File not in use - structure evolved to become Journal/Display */
+/** Updated file names from 'Display<comp>' to '<comp>Shape' */
 import DisplayEntry from './DisplayEntry'
 import DisplayMissing from './DisplayMissing'
 import DisplayListOption from './DisplayListOption'
+import { WizardStateEnum } from '../../types/enums'
 
 const RenderWizard = () =>
   /**

@@ -57,6 +57,10 @@ export interface EntryProps {
   routines: RoutineProps[] // | any[](?)
 }
 
+export interface EntriesObjectProps {
+  [date: string]: EntryProps
+}
+
 /** Entry is stored in db by date (or dateKey) */
 export interface EntriesArchiveProps {
   [date: string]: EntryProps
@@ -110,4 +114,9 @@ export interface RoutineListProps {
 // the evolution of routine lists
 export interface RoutineListHistoryProps {
   [date: string]: RoutineListProps
+}
+
+// TODO: ListProps used only in sortTimeKeyRoutine and sortStringKeyRoutine (both of which functions might be unnecessary)
+export interface ListProps {
+  [dateKey: string]: string[]
 }
