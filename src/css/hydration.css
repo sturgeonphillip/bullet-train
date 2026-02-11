@@ -49,7 +49,7 @@
 
 .bottle-overflow-div {
   position: absolute;
-  /* margin-top: 18px; */
+  margin-top: 18px;
   width: 65px;
   height: 20px;
   border-top: 2px solid var(--black);
@@ -57,8 +57,9 @@
   border-right: 2px solid var(--black);
   background-color: var(--color-thumb);
   display: block;
-  /* z-index: -1000; */
+  z-index: -1000;
 }
+*/
 
 .bottle-overflow-div.full {
   background-color: var(--color-main);
@@ -245,4 +246,4 @@
   font-weight: bold;
   color: #1dcaca;
   font-size: 1rem;
-} */
+}

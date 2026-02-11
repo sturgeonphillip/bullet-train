@@ -108,7 +108,6 @@ body {
   margin-bottom: 1.5rem;
 }
 
-
 .title-container a {
   width: 100%;
   font-size: 2.5rem; /* smaller starting size for mobile */
@@ -324,7 +323,7 @@ button {
   cursor: pointer;
 
   /* better touch feedback */
-  transition all 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 button:hover {
@@ -334,7 +333,10 @@ button:hover {
 
 /* 7. improved focus states for accessibility */
 button:focus-visible,
-.bottle-slider-track:focus-visible, .bottle-thumb-full:focus-visible, .bottle-thumb-div:focus-visible, .bottle-thumb-empty:focus-visible {
+.bottle-slider-track:focus-visible,
+.bottle-thumb-full:focus-visible,
+.bottle-thumb-div:focus-visible,
+.bottle-thumb-empty:focus-visible {
   outline: 2px solid var(--aquatic);
   outline-offset: 2px;
 }

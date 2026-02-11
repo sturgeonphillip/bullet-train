@@ -1,4 +1,5 @@
 module.exports = {
+  parser: '@typescript-eslint/parser',
   root: true,
   env: { browser: true, es2020: true },
   extends: [
@@ -8,7 +9,6 @@ module.exports = {
     'prettier',
   ],
   ignorePatterns: ['attic', 'dist', '.eslintrc.cjs'],
-  parser: '@typescript-eslint/parser',
   plugins: ['react-refresh'],
   rules: {
     'react-refresh/only-export-components': [
