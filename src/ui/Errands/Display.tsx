@@ -157,8 +157,9 @@ const Display = () => {
 
         <ul>
           {visibleErrands.length > 0 ? (
-            visibleErrands.map((errand) => (
+            visibleErrands.map((errand, idx) => (
               <Errand
+                idx={idx}
                 key={errand.id}
                 id={errand.id}
                 name={errand.name}

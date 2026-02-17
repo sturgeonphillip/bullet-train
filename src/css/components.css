@@ -1,14 +1,20 @@
-/* Clock */
-.title-clock-container {
+/* *** Main *** */
+.main-page {
   display: flex;
   flex-direction: column;
-  place-items: center;
-  width: 100%;
-  text-align: center;
-  letter-spacing: 1px;
-  font-family: 'Exo 2';
+  align-items: center;
+}
+
+/* *** Title *** */
+.title-container {
   font-style: italic;
-  margin-bottom: 1.5rem;
+  font-family: 'Exo 2';
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+  /* text-align: center; added for better centering */
 }
 
 .title-container a {
@@ -37,36 +43,39 @@
   }
 }
 
+/* *** Clock *** */
+.clock-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: 1px;
+  font-family: 'Exo 2';
+  font-style: italic;
+}
+
 .time-date-container {
   display: flex;
   flex-direction: column;
-  justify-content: center; /* specific */
+  justify-content: center;
   align-items: center;
   color: var(--metal);
   width: 100%;
-  gap: 0.25rem; /* specific */
+  gap: 0.25rem;
 }
 
-/* show side-by-side on larger screens */
+/* show side-by-side on large screens */
 @media (min-width: 480px) {
   .time-date-container {
     flex-direction: row;
-    gap: 0;
+    gap: 0; /* reset gap for row direction */
   }
 
   .separator {
     display: block;
   }
-}
-
-.title-container {
-  font-style: italic;
-  font-family: 'Exo 2';
-  text-shadow:
-    -1px -1px 0 black,
-    1px -1px 0 black,
-    -1px 1px 0 black,
-    1px 1px 0 black;
 }
 
 .bullet-title {
@@ -77,75 +86,48 @@
   color: var(--nb-super-pink);
 }
 
-.title-clock-content {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.time-date-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  color: var(--metal);
-  width: 100%;
-}
-
 .time-container {
   display: flex;
-  place-items: center;
   align-items: center;
   overflow: hidden;
   white-space: nowrap;
   min-width: 80px;
 }
 
-/* TODO: delete?
-.date-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  white-space: nowrap;
-  min-width: 100px;
-}*/
-
+.clock-time {
+  width: 8ch;
+}
 .clock-time,
 .clock-date {
   font-size: 1rem;
 }
 
-/* TODO: delete? 
-.formatted-day {
-  font-size: 1rem;
-  /* color: var(--wash); 
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-*/
-
 .separator {
   font-size: 1rem;
   font-weight: 600;
-  /* color: var(--wash); */
   margin: 0 10px;
 }
 
+/* responsive font sizes */
 @media (min-width: 768px) {
-  .bt-title a {
-    font-size: 3rem;
+  .time-date-container {
+    flex-direction: row;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .title-container a {
+    font-size: 4rem;
   }
 
   .clock-time,
   .clock-date {
-    font-size: 3rem;
+    font-size: 1.15rem;
   }
 }
 
 @media (min-width: 1024px) {
-  .bt-title a {
+  .title-container a {
     font-size: 4rem;
   }
 
@@ -155,40 +137,8 @@
   }
 }
 
-/* New-Balance-CM-997H-blanche-bleu-turquoise-et-rose-2
+/* New-Balance-CM-997H-blanche-blue-turquoise-et-rose-2
 New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
-
-/* 
-.bt-title a {
-  font-size: 2rem;
-  text-decoration: none;
-  color: var(--wash);
-  letter-spacing: 1px;
-  display: inline-block;
-}
-
-/* main title */
-/*.bt-title {
-  font-style: italic;
-  font-weight: 800;
-  background: linear-gradient(
-    /* to right, */ /*157deg,
-    var(--aquatic),
-    var(--aquatic),
-    var(--melon),
-    var(--melon),
-    var(--melon)
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-} */
-
-/* .bt-title {
-  margin-bottom: 15px;
-  display: flex;
-  justify-content: center;
-  width: 100%;
-} */
 
 /* Hydration */
 .hydration-tracker {
@@ -454,4 +404,146 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   background: transparent;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   border-radius: 12px;
+}
+
+/* **********
+    Errands 
+********** */
+.errands-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.errands-container ul {
+  margin: 10px;
+  padding: 0;
+}
+
+.errands-title-div {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.errands-form-button-container-div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  max-width: 300px;
+}
+
+.errands-form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  input {
+    width: 100%;
+    margin-right: 10px;
+  }
+}
+
+.edit-errands-svg {
+  width: 18px;
+  height: 18px;
+  /* TODO: get deleted image */
+  background-image: url('edit-pencil.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.errand-li {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  list-style-type: georgian;
+  color: var(--aquatic);
+  width: 300px;
+  padding: 0;
+  border-bottom: 0.5px #cbd5e1 dashed;
+}
+
+.errand-li-dropped {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  list-style-type: none;
+  color: var(--aquatic);
+  width: 300px;
+}
+
+/* .errand-checkbox-p-div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  list-style-type: none;
+} */
+
+.errand-li input[type='checkbox'] {
+  margin-left: 10px;
+}
+
+.errand-name-p {
+  text-align: left;
+  font-size: 1.25em;
+  margin: 5px 0;
+  padding: 0 5px;
+  cursor: pointer;
+}
+
+.errands-title-div h2,
+.errands-title-div.errands-delete-button {
+  margin: 0 0 5px 0;
+}
+
+.detail-container-div {
+  background-color: rgb(15, 15, 15, 0.75);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  position: relative;
+  bottom: 100%;
+  width: 300px;
+  overflow-y: auto;
+}
+
+.detail-drop-delete-button {
+  font-weight: 650;
+  border-radius: 10px;
+  background-color: rgb(214, 22, 22);
+  margin: 5px;
+  padding: 3px;
+  width: 80px;
+}
+
+/* B version */
+.table-b {
+  margin-top: 10px;
+
+  th {
+    font-weight: 600;
+  }
+
+  th,
+  td {
+    padding: 0 5px;
+  }
+}
+
+.table-time-td {
+  font-style: italic;
+}
+
+.detail-container-div {
+  border: 1px #000 solid;
+  border-bottom-radius: 10px;
+
+  .table-b tr:nth-child(odd) {
+    background-color: rgba(24, 190, 228, 0.25);
+  }
 }

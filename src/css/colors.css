@@ -137,6 +137,8 @@ img {
 /* =========================
    Errands
 ========================= */
+
+/*
 .errands-container {
   display: flex;
   flex-direction: column;
@@ -198,6 +200,7 @@ img {
   padding-right: 8px;
   text-align: right;
 }
+  */
 
 /* =========================
    Hydration Tracker

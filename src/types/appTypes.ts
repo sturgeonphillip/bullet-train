@@ -37,6 +37,7 @@ export interface MissingShapeProps {
 
 /** Errand types */
 export interface ErrandProps {
+  idx?: number
   id: string
   edit?: boolean
   name: string
