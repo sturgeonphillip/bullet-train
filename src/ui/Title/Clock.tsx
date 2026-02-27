@@ -1,47 +1,37 @@
 import { useState, useEffect } from 'react'
 import dayjs from 'dayjs'
 
-const Clock = () => {
-  const [time, setTime] = useState(dayjs())
-  const [today, setToday] = useState(dayjs())
+export const Clock = () => {
+  const [now, setNow] = useState(dayjs())
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setTime(dayjs())
-      setToday(dayjs())
-    }, 1000)
+    let timer: ReturnType<typeof setTimeout>
+
+    const updateClock = () => {
+      const current = dayjs()
+
+      setNow(current)
+
+      const msUntilNextSec = 1000 - current.millisecond()
+      timer = setTimeout(updateClock, msUntilNextSec)
+    }
+
+    updateClock()
 
     return () => clearTimeout(timer)
-  }, [time, today])
-
-  // const formattedDay = today.format('dddd')
-  const formattedDate = today.format('dddd D MMMM YYYY')
+  }, [])
 
   return (
     <>
-      <div className='title-clock-content'>
-        <div className='title-container'>
-          <a
-            href='http://localhost:3001'
-            rel='noopener noreferrer'
-          >
-            <span className='bullet-title'>bullet </span>
-
-            <span className='train-title'>train</span>
-          </a>
-        </div>
-
+      <div className='clock-container'>
         <div className='time-date-container'>
           <div className='time-container'>
-            <span className='clock-time'>{time.format('HH:mm:ss')}</span>
-
+            <span className='clock-time'>{now.format('HH:mm:ss')}</span>
             <span className='separator'> | </span>
-            <span className='clock-date'>{formattedDate}</span>
+            <span className='clock-date'>{now.format('dddd MMMM D YYYY')}</span>
           </div>
         </div>
       </div>
     </>
   )
 }
-
-export default Clock

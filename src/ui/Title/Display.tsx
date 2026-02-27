@@ -4,8 +4,10 @@ import { Clock } from './Clock'
 export const Display = () => {
   return (
     <>
-      <Title />
-      <Clock />
+      <div className='title-clock-div'>
+        <Title />
+        <Clock />
+      </div>
     </>
   )
 }

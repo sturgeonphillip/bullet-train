@@ -4,8 +4,7 @@
 
 /* reset + shared element styles */
 :root {
-  font-family: Tahoma, Verdana, sans-serif;
-
+  font-family: var(--font-primary);
   line-height: 1.15;
 
   color-scheme: light dark;
