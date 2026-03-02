@@ -1,35 +1,38 @@
 import bottleTallySrc from '../../assets/cerulean-nalgene-sketch.svg'
 import { BottleTallyProps } from '../../types/appTypes'
 
-const BottleTallyComponent = ({
-  size = 40,
-  onRemove,
-  completed,
-}: BottleTallyProps) => {
+const BottleTallyComponent = ({ onRemove, completed }: BottleTallyProps) => {
   return (
     <>
-      <div>
-        <div className='delete-container'>
-          {completed > 0 && (
-            <button
-              onClick={onRemove}
-              className='delete-tally-button'
-              title='remove one bottle'
+      <div className='tally-item'>
+        {completed > 0 && (
+          <button
+            className='tally-delete'
+            onClick={onRemove}
+            title='remove bottle'
+          >
+            <svg
+              viewBox='0 0 24 24'
+              width='12'
+              height='12'
+              aria-hidden='true'
             >
-              X
-            </button>
-          )}
+              <path
+                d='M6 6L18 18M18 6L6 18'
+                fill='none'
+                stroke='currentColor'
+                strokeWidth='2'
+                strokeLinecap='round'
+              />
+            </svg>
+          </button>
+        )}
 
-          <img
-            src={bottleTallySrc}
-            alt='Bottle Tally'
-            style={{
-              width: size,
-              height: size,
-              background: 'transparent',
-            }}
-          />
-        </div>
+        <img
+          src={bottleTallySrc}
+          alt='bottle completed'
+          className='tally-icon'
+        />
       </div>
     </>
   )

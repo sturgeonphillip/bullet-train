@@ -144,11 +144,22 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
 /* Hydration */
 .hydration-tracker {
   display: flex;
-  gap: 1rem;
-  align-items: flex-end;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  gap: 16px;
 }
 
+.hydration-main {
+  flex: 0 0 65%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* bottle dominant */
 .bottle-container {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -157,11 +168,85 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   transition: box-shadow 0.3s ease;
 }
 
+/*  anchor metrics */
+.hydration-metrics {
+  text-align: center;
+  padding-top: 8px;
+  font-weight: 500;
+}
+
+/* 35-50% tally zone */
+.hydration-tallies {
+  flex: 1;
+}
+
+/* tallies */
+.tally-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* tally token */
+.tally-item {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: tally-in 160ms ease-out;
+}
+
+.tally-icon {
+  width: 90%;
+  height: 90%;
+  background-color: transparent;
+}
+
+.tally-delete {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.tally-delete svg {
+  display: block;
+}
+
+/* subtle entrance */
+@keyframes tally-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .bottle-container:hover > .bottle-slider-root,
 .bottle-container:active > .bottle-slider-root,
 .bottle-container:focus > .bottle-slider-root {
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(197, 197, 197, 0.5);
+  border-radius: 20px;
+  box-shadow: 0 0 12px rgba(197, 197, 197, 0.5);
 }
 
 .bottle-container:hover .bottle-thumb-empty,
@@ -221,7 +306,7 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   box-shadow: 0 0 2px rgba(197, 197, 197, 0.25);
   flex-grow: 1;
   position: relative;
-  width: 100px;
+  width: 6.5rem;
 }
 
 .bottle-slider-track:active,
@@ -234,10 +319,10 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   background-color: var(--color-main);
   box-shadow: -2px 0 0 0 var(--black);
   position: absolute;
-  width: 100px;
-  left: 0;
-  border-bottom-left-radius: 18px;
-  border-bottom-right-radius: 18px;
+  width: 6.45rem;
+  left: 0.04rem;
+  border-bottom-left-radius: 1.15rem;
+  border-bottom-right-radius: 1.15rem;
 }
 
 .bottle-slider-range.full {
@@ -253,11 +338,12 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
 } */
 
 .bottle-thumb-full {
-  width: 100px;
+  width: 6.45rem;
   outline: none;
   height: 18px;
   display: block;
   margin-top: 2px;
+  margin-left: 1px;
   border-top: 2px solid var(--black);
   border-left: 2px solid var(--black);
   border-right: 2px solid var(--black);
@@ -279,7 +365,7 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
 } */
 
 .bottle-thumb-div {
-  width: 100px;
+  width: 6.5rem;
   margin-left: 2px;
   outline: none;
   height: 10px;
@@ -294,7 +380,7 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
 }
 
 .bottle-thumb-empty {
-  width: 100px;
+  width: 6.45rem;
   margin-left: 2px;
   outline: none;
   height: 12px;
@@ -302,8 +388,8 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   border-left-width: 2px;
   border-right-width: 2px;
   border-bottom-width: 2px;
-  border-bottom-left-radius: 0.5rem;
-  border-bottom-right-radius: 0.5rem;
+  border-bottom-left-radius: 1.25rem;
+  border-bottom-right-radius: 1.25rem;
   border-color: #000;
   /* background-color: transparent; */
   position: relative;

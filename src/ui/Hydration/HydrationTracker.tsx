@@ -107,62 +107,62 @@ export const HydrationTracker = () => {
   const colorClass = 'blue'
 
   return (
-    <div className='hydration-tracker'>
-      <div className={`bottle-container-div ${colorClass}`}>
-        {/* interactive bottle */}
-        <div className={`bottle-cap-div`}></div>
-        <div
-          className={`bottle-overflow-div ${currentBottleOz < HYDRATION.BOTTLE_SIZE ? 'empty' : 'full'}`}
-        ></div>
-        <Slider.Root
-          className='bottle-slider-root'
-          orientation='vertical'
-          step={2}
-          value={[currentBottleOz]}
-          min={0}
-          max={HYDRATION.BOTTLE_SIZE}
-          onValueChange={([val]) => handleSliderChange(val)}
-          onValueCommit={([val]) => handleSliderCommit(val)}
-        >
-          <Slider.Track
-            id='track'
-            className='bottle-slider-track'
-          >
-            <Slider.Range
-              className={`bottle-slider-range ${currentBottleOz < 32 ? 'empty' : 'full'}`}
-            />
-          </Slider.Track>
-          <Slider.Thumb
-            className={`${currentBottleOz === 0 ? 'bottle-thumb-empty' : currentBottleOz === 32 ? 'bottle-thumb-full' : 'bottle-thumb-div'}`}
+    <>
+      <div className='hydration-tracker'>
+        {/* main interaction zone */}
+        <div className='hydration-main'>
+          <div className={`bottle-container ${colorClass}`}>
+            {/* interactive bottle slider */}
+            <div className={'bottle-cap'}></div>
+            <div
+              className={`bottle-overflow-div ${currentBottleOz < HYDRATION.BOTTLE_SIZE ? 'empty' : 'full'}`}
+            ></div>
+            <Slider.Root
+              className='bottle-slider-root'
+              orientation='vertical'
+              step={2}
+              value={[currentBottleOz]}
+              min={0}
+              max={HYDRATION.BOTTLE_SIZE}
+              onValueChange={([val]) => handleSliderChange(val)}
+              onValueCommit={([val]) => handleSliderCommit(val)}
+            >
+              <Slider.Track
+                id='track'
+                className='bottle-slider-track'
+              >
+                <Slider.Range
+                  className={`bottle-slider-range ${currentBottleOz < 32 ? 'empty' : 'full'}`}
+                />
+              </Slider.Track>
+              <Slider.Thumb
+                className={`${currentBottleOz === 0 ? 'bottle-thumb-empty' : currentBottleOz === 32 ? 'bottle-thumb-full' : 'bottle-thumb-div'}`}
+              />
+            </Slider.Root>
+          </div>
+
+          <div className='hydration-metrics'>
+            <div className='current-oz'>
+              {currentBottleOz} / {HYDRATION.BOTTLE_SIZE} oz
+            </div>
+            <div className='total-oz'>
+              Total: {hydration.totalOz} / {hydration.goal} oz
+            </div>
+          </div>
+        </div>
+
+        {/* tally zone */}
+        <div className='hydration-tallies'>
+          <BottleCounter
+            dateKey={todayKey}
+            dailyTotalOz={hydration.totalOz}
+            setDailyTotalOz={(total) =>
+              setHydration((prev) => ({ ...prev, totalOz: total }))
+            }
+            completed={completedBottles}
           />
-        </Slider.Root>
+        </div>
       </div>
-
-      <div className='hydration-tally'>
-        <BottleCounter
-          dateKey={todayKey}
-          dailyTotalOz={hydration.totalOz}
-          setDailyTotalOz={(total) =>
-            setHydration((prev) => ({ ...prev, totalOz: total }))
-          }
-          completed={completedBottles}
-        />
-      </div>
-
-      <div className='current-oz'>
-        {currentBottleOz} / {HYDRATION.BOTTLE_SIZE} oz
-      </div>
-
-      <div className='total-oz'>
-        Total: {hydration.totalOz} / {hydration.goal} oz
-      </div>
-    </div>
+    </>
   )
 }
-
-/**
- * // TODO:
- * fix bottle tally setup so delete button (X) is closer to icon
- * move bottle metrics (0/32 oz, total 0/128 oz) to be side-by-side with bottle (all media sizes)
- *
- */

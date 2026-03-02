@@ -23,12 +23,11 @@ export const BottleCounter = ({
     <>
       <div className='tally-container'>
         {Array.from({ length: completedBottles }).map((_, i) => (
-          <div key={i}>
-            <BottleTallyComponent
-              onRemove={handleRemoveBottle}
-              completed={completedBottles}
-            />
-          </div>
+          <BottleTallyComponent
+            key={i}
+            onRemove={handleRemoveBottle}
+            completed={completedBottles}
+          />
         ))}
       </div>
     </>
