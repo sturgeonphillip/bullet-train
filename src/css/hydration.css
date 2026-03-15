@@ -1,46 +1,137 @@
-/* Hydration
+/* Hydration */
 .hydration-tracker {
   display: flex;
-  gap: 1rem;
-  align-items: flex-end;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  gap: 16px;
 }
 
-.bottle-container-div {
+.hydration-main {
+  flex: 0 0 65%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* bottle dominant */
+.bottle-container {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 10px;
+  padding: 10px 10px 20px 10px;
   position: relative;
   transition: box-shadow 0.3s ease;
 }
 
-.bottle-container-div:hover > .bottle-slider-root,
-.bottle-container-div:active > .bottle-slider-root,
-.bottle-container-div:focus > .bottle-slider-root {
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(197, 197, 197, 0.5);
+/*  anchor metrics */
+.hydration-metrics {
+  text-align: center;
+  padding-top: 8px;
+  font-weight: 500;
 }
 
-.bottle-container-div:hover .bottle-thumb-empty,
-.bottle-container-div:active .bottle-thumb-empty,
-.bottle-container-div:focus .bottle-thumb-empty,
-.bottle-container-div:hover .bottle-thumb-div,
-.bottle-container-div:active .bottle-thumb-div,
-.bottle-container-div:focus .bottle-thumb-div,
-.bottle-container-div:hover .bottle-thumb-full,
-.bottle-container-div:active .bottle-thumb-full,
-.bottle-container-div:focus .bottle-thumb-full {
-  box-shadow: 0 0 1px 1px var(--color-focus);
+/* 35-50% tally zone */
+.hydration-tallies {
+  flex: 1;
 }
 
-.bottle-container-div:hover .bottle-thumb-empty {
+/* tallies */
+.tally-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* tally token */
+.tally-item {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: tally-in 160ms ease-out;
+}
+
+.tally-icon {
+  width: 90%;
+  height: 90%;
+  background-color: transparent;
+}
+
+.tally-delete {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.tally-delete svg {
+  display: block;
+}
+
+/* subtle entrance */
+@keyframes tally-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bottle-container:hover > .bottle-slider-root,
+.bottle-container:active > .bottle-slider-root,
+.bottle-container:focus > .bottle-slider-root {
+  border-radius: 20px;
+  box-shadow: 0 0 12px rgba(197, 197, 197, 0.5);
+}
+
+/* .bottle-container:hover .bottle-thumb-empty,
+.bottle-container:active .bottle-thumb-empty,
+.bottle-container:focus .bottle-thumb-empty,
+.bottle-container:hover .bottle-thumb-div,
+.bottle-container:active .bottle-thumb-div,
+.bottle-container:focus .bottle-thumb-div,
+.bottle-container:hover .bottle-thumb-full,
+.bottle-container:active .bottle-thumb-full,
+.bottle-container:focus .bottle-thumb-full {
   background-color: var(--color-focus);
-  margin-bottom: 2px;
+} */
+
+.bottle-container:hover .bottle-thumb,
+.bottle-container:active .bottle-thumb,
+.bottle-container:focus .bottle-thumb {
+  background-color: var(--color-focus);
 }
 
-.bottle-cap-div {
+.bottle-container:hover .bottle-thumb {
+  background-color: var(--color-focus);
+  margin-bottom: 5px;
+}
+
+.bottle-cap {
   background-color: var(--black);
-  border-radius: 3px;
+  border-radius: 5px;
   width: 76px;
   height: 15px;
   margin-bottom: 5px;
@@ -49,9 +140,8 @@
 
 .bottle-overflow-div {
   position: absolute;
-  margin-top: 18px;
   width: 65px;
-  height: 20px;
+  /* height: 20px; */
   border-top: 2px solid var(--black);
   border-left: 2px solid var(--black);
   border-right: 2px solid var(--black);
@@ -59,31 +149,25 @@
   display: block;
   z-index: -1000;
 }
-*/
 
 .bottle-overflow-div.full {
   background-color: var(--color-main);
 }
 
-.bottle-overflow-div.empty {
-  /* background-color: var(--black); */
-}
-
 .bottle-slider-root {
+  height: 11rem;
   display: flex;
   flex-direction: column;
-  position: relative;
-  height: 11rem;
 }
 
 .bottle-slider-track {
-  background-color: var(--color-thumb);
-  border: 2px solid var(--black);
-  border-radius: 0.75rem;
-  box-shadow: 0 0 2px rgba(197, 197, 197, 0.25);
-  flex-grow: 1;
   position: relative;
-  width: 100px;
+  flex-grow: 1;
+  width: 6.5rem;
+  background: var(--color-thumb);
+  border: 2px solid var(--black);
+  border-bottom-width: 3px;
+  border-radius: 1.25rem;
 }
 
 .bottle-slider-track:active,
@@ -93,77 +177,90 @@
 }
 
 .bottle-slider-range {
-  background-color: var(--color-main);
-  box-shadow: -2px 0 0 0 var(--black);
   position: absolute;
-  width: 100px;
-  left: 0;
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
+  bottom: 0;
+  width: 6.5rem;
+  /* left: 0.01rem; */
+  background: var(--color-main);
 }
 
-.bottle-slider-range.full {
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+.bottle-slider-range.is-empty {
+  border-radius: 0;
 }
 
-.bottle-thumb-full {
-  width: 100px;
-  outline: none;
+.bottle-slider-range.is-near-empty {
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+.bottle-slider-range.is-mid {
+  border-radius: 1.15rem;
+}
+
+.bottle-slider-range.is-near-full {
+  /* border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem; */
+  border-radius: 1.15rem;
+}
+
+.bottle-slider-range.is-full {
+  border-radius: 1.15rem;
+}
+
+.bottle-thumb {
   height: 10px;
-  display: block;
-  border-top: 2px solid var(--black);
-  border-left: 2px solid var(--black);
-  border-right: 2px solid var(--black);
-  border-top-left-radius: 0.75rem;
-  border-top-right-radius: 0.75rem;
-  background-color: transparent;
-}
-
-.bottle-thumb-full:hover,
-.bottle-thumb-full:focus {
-  background-color: var(--color-focus);
-  height: 12px;
-  border-bottom-style: none;
-}
-
-.bottle-thumb-div {
-  width: 100px;
+  width: 6.5rem;
   margin-left: 2px;
+  background: transparent;
   outline: none;
-  height: 12px;
+  transition:
+    height 120ms ease,
+    border-radius 120ms ease;
   display: block;
 }
 
-.bottle-thumb-div:hover,
-.bottle-thumb-div:focus {
-  background-color: var(--color-focus);
-  height: 10px;
-  border-bottom-style: none;
+.bottle-thumb.is-empty {
+  /* height: 12px; */
+  border: 2px solid var(--black);
+  border-top: none;
+  border-bottom-left-radius: 1.25rem;
+  border-bottom-right-radius: 1.25rem;
 }
 
-.bottle-thumb-empty {
-  width: 100px;
-  margin-left: 2px;
-  outline: none;
-  height: 12px;
-  display: block;
-  border-left-width: 2px;
-  border-right-width: 2px;
-  border-bottom-width: 2px;
-  border-bottom-left-radius: 0.75rem;
-  border-bottom-right-radius: 0.75rem;
-  border-color: #000;
-  /* background-color: transparent; */
-  position: relative;
+.bottle-thumb.is-near-empty {
+  /* height: 10px; */
+  border-radius: 1.15rem;
 }
 
-.bottle-thumb-empty:hover,
-.bottle-thumb-empty:focus,
-.bottle-thumb-empty:active {
-  background-color: var(--color-focus);
-  opacity: 100%;
-  margin-bottom: 4px;
+.bottle-thumb.is-mid {
+  /* height: 10px; */
+  border-radius: 0;
+}
+
+.bottle-thumb.is-near-full {
+  /* height: 12px; */
+  border-radius: 0.75rem;
+}
+
+.bottle-thumb.is-full {
+  /* height: 18px; */
+  border: 2px solid var(--black);
+  border-bottom: none;
+  border-top-left-radius: 1.25rem;
+  border-top-right-radius: 1.25rem;
+}
+
+.bottle-overflow-div {
+  position: absolute;
+  width: 65px;
+  height: 20px;
+  border: 2px solid var(--black);
+  border-bottom: none;
+  background: var(--color-thumb);
+}
+
+.bottle-overflow-div.is-full {
+  background: var(--color-main);
 }
 
 .ounces-p {
@@ -235,15 +332,22 @@
   border-radius: 9999px;
 }
 
-/* .bottle-label {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  color: #335555;
-} */
-
 .hydration-total {
   margin-left: 2rem;
   font-weight: bold;
   color: #1dcaca;
   font-size: 1rem;
+}
+
+.bottle-tally-icon {
+  /* height: 4rem; */
+  margin: -15px;
+  background: transparent;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+}
+
+.hydration-details-container {
+  display: flex;
+  flex-direction: row-reverse;
 }

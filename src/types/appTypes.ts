@@ -73,6 +73,15 @@ export interface HydrationProps {
   totalOz: number
 }
 
+export type BottleVisualStateProps =
+  | 'empty'
+  | 'near-empty'
+  | 'mid'
+  | 'near-full'
+  | 'full'
+
+export type BottleFillStateProps = 'empty' | 'partial' | 'full'
+
 export interface BottleCounterProps {
   dateKey: string
   dailyTotalOz: number

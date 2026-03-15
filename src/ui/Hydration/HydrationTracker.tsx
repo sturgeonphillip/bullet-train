@@ -2,24 +2,29 @@ import { useRef, useState, useEffect } from 'react'
 import * as Slider from '@radix-ui/react-slider'
 import { debouncePatchTotalOunces } from './debouncer/patchTotalOunces'
 import { getTodayKey } from '../../utils/dateMethods'
-import { HydrationProps } from '../../types/appTypes'
+import {
+  HydrationProps,
+  BottleVisualStateProps,
+  // BottleFillStateProps,
+} from '../../types/appTypes'
 import { HYDRATION } from '../../types/enums'
 import { BottleCounter } from './BottleCounter'
 
+const NEAR_EMPTY_OZ = 4
+const NEAR_FULL_OZ = HYDRATION.BOTTLE_SIZE - 4
+
 export const HydrationTracker = () => {
   const todayKey = getTodayKey()
-
   const [hydration, setHydration] = useState<HydrationProps>({
     totalOz: 0,
     goal: HYDRATION.DEFAULT_GOAL,
   })
 
-  // current bottle slider
   const [currentBottleOz, setCurrentBottleOz] = useState(0)
 
   const resetTimeoutRef = useRef<number | null>(null)
 
-  // load hydration for today
+  /* --- --- --- --- load --- --- --- --- */
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -28,20 +33,18 @@ export const HydrationTracker = () => {
         )
 
         if (!res.ok) {
-          console.log('Failed to fetch hydration data:', res.status)
           setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
           setCurrentBottleOz(0)
-        } else {
-          const data = await res.json()
-
-          setHydration(data ?? { totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
-
-          if (data?.totalOz) {
-            setCurrentBottleOz(data.totalOz % HYDRATION.BOTTLE_SIZE)
-          }
+          return
         }
-      } catch (err) {
-        console.error('Failed to load hydration data:', err)
+
+        const data = await res.json()
+        setHydration(data ?? { totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
+
+        if (data?.totalOz) {
+          setCurrentBottleOz(data.totalOz % HYDRATION.BOTTLE_SIZE)
+        }
+      } catch {
         setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
       }
     }
@@ -49,6 +52,26 @@ export const HydrationTracker = () => {
     loadData()
   }, [todayKey])
 
+  /* --- --- --- --- visual state --- --- --- --- */
+  const bottleVisualState: BottleVisualStateProps =
+    currentBottleOz === 0
+      ? 'empty'
+      : currentBottleOz === HYDRATION.BOTTLE_SIZE
+        ? 'full'
+        : currentBottleOz < NEAR_EMPTY_OZ
+          ? 'near-empty'
+          : currentBottleOz > NEAR_FULL_OZ
+            ? 'near-full'
+            : 'mid'
+
+  // const bottleState: BottleFillStateProps =
+  //   currentBottleOz === 0
+  //     ? 'empty'
+  //     : currentBottleOz === HYDRATION.BOTTLE_SIZE
+  //       ? 'full'
+  //       : 'partial'
+
+  /* --- --- --- --- handlers --- --- --- --- */
   // live movement: just update
   const handleSliderChange = (newOz: number) => {
     if (resetTimeoutRef.current) {
@@ -65,9 +88,11 @@ export const HydrationTracker = () => {
 
     setHydration((prev) => {
       const completedBottles = Math.floor(prev.totalOz / HYDRATION.BOTTLE_SIZE)
+
       const newTotal = completedBottles * HYDRATION.BOTTLE_SIZE + newOz
 
-      if (newOz >= HYDRATION.BOTTLE_SIZE) {
+      // if (newOz >= HYDRATION.BOTTLE_SIZE) {
+      if (newOz === HYDRATION.BOTTLE_SIZE) {
         // if full, briefly delay reset, allowing slider to be visually at max
         setTimeout(() => {
           setCurrentBottleOz(0)
@@ -111,12 +136,14 @@ export const HydrationTracker = () => {
       <div className='hydration-tracker'>
         {/* main interaction zone */}
         <div className='hydration-main'>
-          <div className={`bottle-container ${colorClass}`}>
+          <div
+            className={`bottle-container ${colorClass}`}
+            data-visual={bottleVisualState}
+          >
             {/* interactive bottle slider */}
-            <div className={'bottle-cap'}></div>
-            <div
-              className={`bottle-overflow-div ${currentBottleOz < HYDRATION.BOTTLE_SIZE ? 'empty' : 'full'}`}
-            ></div>
+            <div className={'bottle-cap'} />
+            <div className={`bottle-overflow-div is-${bottleVisualState}`} />
+
             <Slider.Root
               className='bottle-slider-root'
               orientation='vertical'
@@ -132,12 +159,16 @@ export const HydrationTracker = () => {
                 className='bottle-slider-track'
               >
                 <Slider.Range
-                  className={`bottle-slider-range ${currentBottleOz < 32 ? 'empty' : 'full'}`}
+                  className={`bottle-slider-range is-${bottleVisualState}`}
+                />
+                {/* ${currentBottleOz < 32 ? 'empty' : 'full'}`}
+                /> */}
+                <Slider.Thumb
+                  className={`bottle-thumb is-${bottleVisualState}`}
                 />
               </Slider.Track>
-              <Slider.Thumb
-                className={`${currentBottleOz === 0 ? 'bottle-thumb-empty' : currentBottleOz === 32 ? 'bottle-thumb-full' : 'bottle-thumb-div'}`}
-              />
+              {/* className={`${currentBottleOz === 0 ? 'bottle-thumb-empty' : currentBottleOz === 32 ? 'bottle-thumb-full' : 'bottle-thumb-div'}`}
+              /> */}
             </Slider.Root>
           </div>
 
@@ -166,3 +197,33 @@ export const HydrationTracker = () => {
     </>
   )
 }
+
+// load hydration for today
+// useEffect(() => {
+//   const loadData = async () => {
+//     try {
+//       const res = await fetch(
+//         `http://localhost:3001/entries/${todayKey}/hydration`
+//       )
+
+//       if (!res.ok) {
+//         console.log('Failed to fetch hydration data:', res.status)
+//         setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
+//         setCurrentBottleOz(0)
+//       } else {
+//         const data = await res.json()
+
+//         setHydration(data ?? { totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
+
+//         if (data?.totalOz) {
+//           setCurrentBottleOz(data.totalOz % HYDRATION.BOTTLE_SIZE)
+//         }
+//       }
+//     } catch (err) {
+//       console.error('Failed to load hydration data:', err)
+//       setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
+//     }
+//   }
+
+//   loadData()
+// }, [todayKey])
