@@ -4,7 +4,12 @@ export enum WizardStateEnum {
   LIST_OPTIONS = 'LIST_OPTIONS',
 }
 
+const BOTTLE_SIZE = 32
+const NEAR_FULL = BOTTLE_SIZE - 4
+
 export const HYDRATION = {
-  BOTTLE_SIZE: 32,
+  BOTTLE_SIZE,
   DEFAULT_GOAL: 128,
+  NEAR_EMPTY: 4,
+  NEAR_FULL,
 } as const
