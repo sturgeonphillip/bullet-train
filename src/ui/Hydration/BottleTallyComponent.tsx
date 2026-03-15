@@ -1,4 +1,4 @@
-import bottleTallySrc from '../../assets/cerulean-nalgene-sketch.svg'
+import bottleTallySrc from '../../assets/images/cerulean-nalgene-sketch.svg'
 import { BottleTallyProps } from '../../types/appTypes'
 
 const BottleTallyComponent = ({ onRemove, completed }: BottleTallyProps) => {
