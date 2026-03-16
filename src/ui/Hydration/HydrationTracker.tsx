@@ -57,14 +57,7 @@ export const HydrationTracker = () => {
             ? 'near-full'
             : 'mid'
 
-  // const bottleState: BottleFillStateProps =
-  //   currentBottleOz === 0
-  //     ? 'empty'
-  //     : currentBottleOz === HYDRATION.BOTTLE_SIZE
-  //       ? 'full'
-  //       : 'partial'
-
-  //** start log hovered elements */
+  // start log hovered elements
   //TODO REMOVE TEMP: log hovered elements
   useEffect(() => {
     const handleMouseOver = () => {
@@ -78,15 +71,14 @@ export const HydrationTracker = () => {
     if (bottleElement) {
       bottleElement.addEventListener('mouseover', handleMouseOver)
     }
-
     return () => {
       if (bottleElement) {
         bottleElement.removeEventListener('mouseover', handleMouseOver)
       }
     }
   }, [bottleVisualState])
+  // (end experimental hovered elements)
 
-  /** end experimentsal hovered elements */
   /* --- --- --- --- handlers --- --- --- --- */
   // live movement: just update
   const handleSliderChange = (newOz: number) => {
@@ -106,14 +98,6 @@ export const HydrationTracker = () => {
       const completedBottles = Math.floor(prev.totalOz / HYDRATION.BOTTLE_SIZE)
 
       const newTotal = completedBottles * HYDRATION.BOTTLE_SIZE + newOz
-
-      // if (newOz >= HYDRATION.BOTTLE_SIZE) {
-      // if (newOz === HYDRATION.BOTTLE_SIZE) {
-      //   // if full, briefly delay reset, allowing slider to be visually at max
-      //   setTimeout(() => {
-      //     setCurrentBottleOz(0)
-      //   }, 200)
-      // }
 
       /** optimistic update */
       const oldTotal = prev.totalOz
@@ -154,17 +138,17 @@ export const HydrationTracker = () => {
         <div className='hydration-main'>
           <div
             ref={bottleRef}
-            className={`bottle-container ${colorClass}`}
+            className={`boottle-container ${colorClass}`}
             data-visual={bottleVisualState}
           >
             {/* interactive bottle slider */}
-            <div className={'bottle-cap bcsr'} />
+            <div className={'boottle-cap bcsr'} />
             <div
-              className={`bottle-overflow-div bcsr is-${bottleVisualState}`}
+              className={`boottle-overflow-div bcsr is-${bottleVisualState}`}
             />
 
             <Slider.Root
-              className='bottle-slider-root bcsr'
+              className='boottle-slider-root bcsr'
               orientation='vertical'
               step={2}
               value={[currentBottleOz]}
@@ -173,14 +157,12 @@ export const HydrationTracker = () => {
               onValueChange={([val]) => handleSliderChange(val)}
               onValueCommit={([val]) => handleSliderCommit(val)}
             >
-              <Slider.Track className='bottle-slider-track'>
+              <Slider.Track className='boottle-slider-track'>
                 <Slider.Range
-                  className={`bottle-slider-range is-${bottleVisualState}`}
+                  className={`boottle-slider-range is-${bottleVisualState}`}
                 />
-                {/* ${currentBottleOz < 32 ? 'empty' : 'full'}`}
-                /> */}
                 <Slider.Thumb
-                  className={`bottle-thumb is-${bottleVisualState}`}
+                  className={`boottle-thumb is-${bottleVisualState}`}
                 />
               </Slider.Track>
             </Slider.Root>

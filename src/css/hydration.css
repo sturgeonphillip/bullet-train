@@ -14,8 +14,8 @@
   justify-content: space-between;
 }
 
-/* bottle dominant */
-.bottle-container {
+/* boottle dominant */
+.boottle-container {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -100,27 +100,27 @@
   }
 }
 
-.bottle-container:hover > .bottle-slider-root,
-.bottle-container:active > .bottle-slider-root,
-.bottle-container:focus > .bottle-slider-root {
-  /* border-radius: 1.15rem;
-  box-shadow: 0 0 12px rgba(197, 197, 197, 0.5); */
+.boottle-container:hover > .boottle-slider-root,
+.boottle-container:active > .boottle-slider-root,
+.boottle-container:focus > .boottle-slider-root {
+  border-radius: 1.15rem;
+  box-shadow: 0 0 12px rgba(197, 197, 197, 0.5);
 }
 
-.bottle-container:hover .bottle-thumb,
-.bottle-container:active .bottle-thumb,
-.bottle-container:focus .bottle-thumb {
+.boottle-container:hover .boottle-thumb,
+.boottle-container:active .boottle-thumb,
+.boottle-container:focus .boottle-thumb {
   /* background-color: var(--color-focus); */
 }
 
-.bottle-container:hover .bottle-thumb {
+.boottle-container:hover .boottle-thumb {
   /* background-color: var(--color-focus); */
   /* border-top-left-radius: 1.25rem;
   border-top-right-radius: 1.25rem; */
   /* margin-bottom: 0.5rem; */
 }
 
-.bottle-cap {
+.boottle-cap {
   background-color: var(--black);
   border-radius: 0.25rem;
   width: 76px;
@@ -129,9 +129,13 @@
   z-index: 1000;
 }
 
-.bottle-overflow-div {
+.boottle-overflow-div {
   position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 65px;
+  height: 10px;
   border-top: 2px solid var(--black);
   border-left: 2px solid var(--black);
   border-right: 2px solid var(--black);
@@ -140,17 +144,19 @@
   z-index: -1000;
 }
 
-.bottle-overflow-div.full {
+.boottle-overflow-div.full {
   background-color: var(--color-main);
 }
 
-.bottle-slider-root {
+/* done */
+.boottle-slider-root {
   height: 11rem;
   display: flex;
   flex-direction: column;
 }
 
-.bottle-slider-track {
+/* done */
+.boottle-slider-track {
   position: relative;
   flex-grow: 1;
   width: 6.5rem;
@@ -160,13 +166,13 @@
   border-radius: 1.25rem;
 }
 
-.bottle-slider-track:active,
-.bottle-slider-track:focus,
-.bottle-slider-track.full:active {
+.boottle-slider-track:active,
+.boottle-slider-track:focus,
+.boottle-slider-track.full:active {
   box-shadow: 0 0 10px rgba(197, 197, 197, 0.5);
 }
 
-.bottle-slider-range {
+.boottle-slider-range {
   position: absolute;
   bottom: 0;
   width: 6.5rem;
@@ -174,32 +180,32 @@
   background: var(--color-main);
 }
 
-.bottle-slider-range.is-empty {
+.boottle-slider-range.is-empty {
   border-radius: 1.25rem;
 }
 
-.bottle-slider-range.is-near-empty {
+.boottle-slider-range.is-near-empty {
   border-bottom-left-radius: 1.25rem;
   border-bottom-right-radius: 1.25rem;
 }
 
-.bottle-slider-range.is-mid {
+.boottle-slider-range.is-mid {
   border-bottom-left-radius: 1.15rem;
   border-bottom-right-radius: 1.15rem;
 }
 
-.bottle-slider-range.is-near-full {
+.boottle-slider-range.is-near-full {
   border-top-left-radius: 0.5rem;
   border-top-right-radius: 0.5rem;
   border-bottom-left-radius: 1.15rem;
   border-bottom-right-radius: 1.15rem;
 }
 
-.bottle-slider-range.is-full {
+.boottle-slider-range.is-full {
   border-radius: 1.2rem;
 }
 
-.bottle-thumb {
+.boottle-thumb {
   height: 8px;
   width: 6.5rem;
   background: transparent;
@@ -210,7 +216,7 @@
   display: block;
 }
 
-.bottle-thumb.is-empty {
+.boottle-thumb.is-empty {
   /* height: 12px; */
   left: 2;
   border-top: none;
@@ -219,40 +225,26 @@
   border-bottom-right-radius: 1.05rem; */
 }
 
-.bottle-thumb.is-near-empty {
+.boottle-thumb.is-near-empty {
   /* border-radius: 1.15rem; */
   /* border-bottom-left-radius: 1.25rem;
   border-bottom-right-radius: 1.25rem; */
 }
 
-.bottle-thumb.is-mid {
+.boottle-thumb.is-mid {
   /* height: 10px; */
   border-radius: 0;
 }
 
-.bottle-thumb.is-near-full {
+.boottle-thumb.is-near-full {
   border-top-left-radius: 0.5rem;
   border-top-right-radius: 0.5rem;
 }
 
-.bottle-thumb.is-full {
+.boottle-thumb.is-full {
   border-top-left-radius: 0.5rem;
   border-top-right-radius: 0.5rem;
   border-bottom: none;
-}
-
-.bottle-overflow-div {
-  position: absolute;
-  width: 65px;
-  height: 20px;
-  border: 2px solid var(--black);
-  border-bottom: none;
-  /* background: var(--color-thumb); */
-  --color-focus: #1dcaca;
-}
-
-.bottle-overflow-div.is-full {
-  background: var(--color-main);
 }
 
 .ounces-p {
@@ -264,7 +256,6 @@
   --color-main: var(--ocean);
   --color-thumb: var(--ocean-alpha);
   --color-focus: #1dcaca;
-  /* --color-focus: var(--nb-dark-blue); */
 }
 
 .pink {
@@ -285,12 +276,12 @@
   --color-focus: #10c088;
 }
 
-.bottle-wrapper {
+.boottle-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-
+/* 
 .slider-root {
   position: relative;
   width: 24px;
@@ -306,23 +297,23 @@
   flex-grow: 1;
   border-radius: 9999px;
   width: 100%;
-}
+} */
 
-.bottle-slider-fill {
-  background: var(--bottle-blue, rgb(14, 165, 233));
+.boottle-slider-fill {
+  background: var(--boottle-blue, rgb(14, 165, 233));
   position: absolute;
   width: 100%;
   bottom: 0;
   border-radius: 9999px;
 }
-
+/* 
 .slider-thumb {
   height: 20px;
   width: 20px;
   background: white;
   border: 2px solid #0ea5e9;
   border-radius: 9999px;
-}
+} */
 
 .hydration-total {
   margin-left: 2rem;
@@ -331,28 +322,31 @@
   font-size: 1rem;
 }
 
-.bottle-tally-icon {
+/* .tally-icon {
   margin: -15px;
   background: transparent;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   border-radius: 12px;
-}
+} */
 
-.hydration-details-container {
+/* .hydration-details-container {
   display: flex;
   flex-direction: row-reverse;
-}
-
-/* .bottle-container:hover > .bottle-slider-root,
-.bootle-container:hover .bottle-thumb {
-  background-color: var(#1dcaca);
-  border-radius: 1.15rem;
-  box-shadow: 0 0 12px rgba(197, 197, 197, 0.5);
 } */
 
 .bcsr:hover {
   background-color: var(#1dcaca);
   border-radius: 1.15rem;
   box-shadow: 0 0 12px rgba(197, 197, 197, 0.5);
-  background-color: var(--color-focus);
+  /* background-color: var(--color-focus); */
 }
+
+/* 
+via claude:
+
+Quick mental model for debugging this in the future:
+  When something absolutely-positioned jumps out of place, ask:
+  1. What's its containing block? Add a temporary `outline: 2px solid red` to the parent and see where it is.
+  2. Does that parent have a positioning context? Check for `position: relative/absolute/fixed/sticky` on it. If not, the element will escape up the tree until it finds one.
+  3. Are `top/left/bottom/right` explicitly set? If not, the element's placement is fragile and will shift when siblings change.
+*/
