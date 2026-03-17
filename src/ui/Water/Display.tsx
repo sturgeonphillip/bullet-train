@@ -1,3 +1,4 @@
+// Display.tsx
 import { useRef, useState, useEffect } from 'react'
 import * as Slider from '@radix-ui/react-slider'
 import type {
@@ -77,70 +78,37 @@ const Display = () => {
     setCurrentBottleOz(newOz)
   }
 
+  // commit on release - update data
   const handleSliderCommit = (newOz: number) => {
-    console.log(
-      'commit - newOz:',
-      newOz,
-      'isFull:',
-      newOz === HYDRATION.BOTTLE_SIZE
-    )
-    console.log('completedBottles before:', completedBottles)
-
-    const isFull = newOz === HYDRATION.BOTTLE_SIZE
-
-    if (isFull) {
-      console.log('resetting bottle to 0')
-      setCompletedBottles((prev) => prev + 1)
-      setCurrentBottleOz(0)
-    } else {
-      setCurrentBottleOz(newOz)
-    }
-
-    const updatedTotal = isFull
-      ? (completedBottles + 1) * HYDRATION.BOTTLE_SIZE
-      : completedBottles * HYDRATION.BOTTLE_SIZE + newOz
+    setCurrentBottleOz(newOz)
 
     setHydration((prev) => {
-      const oldTotalOz = prev.totalOz
+      const bottles = Math.floor(prev.totalOz / HYDRATION.BOTTLE_SIZE)
+      const newTotal = bottles * HYDRATION.BOTTLE_SIZE + newOz
 
-      debouncePatchTotalOz(todayKey, updatedTotal).catch((err) => {
+      if (newOz === HYDRATION.BOTTLE_SIZE) {
+        setTimeout(() => {
+          setCurrentBottleOz(0)
+        }, 200)
+        setCompletedBottles(bottles + 1)
+      }
+
+      // optimistic update - revert if
+      const oldTotalOz = prev.totalOz
+      debouncePatchTotalOz(todayKey, newTotal).catch((err) => {
         console.error('PATCH failed, reverting. ERR:', err)
-        setHydration((p) => ({ ...p, totalOz: oldTotalOz }))
+        setHydration((prevHydration) => ({
+          ...prevHydration,
+          totalOz: oldTotalOz,
+        }))
+
         setCurrentBottleOz(oldTotalOz % HYDRATION.BOTTLE_SIZE)
         setCompletedBottles(Math.floor(oldTotalOz / HYDRATION.BOTTLE_SIZE))
       })
 
-      return { ...prev, totalOz: updatedTotal }
+      return { ...prev, totalOz: newTotal }
     })
   }
-
-  // // commits on release - updates totals
-  // const handleSliderCommit = (newOz: number) => {
-  //   const isFull = newOz === HYDRATION.BOTTLE_SIZE
-
-  //   setCurrentBottleOz(isFull ? 0 : newOz)
-  //   setHydration((prev) => {
-  //     const completedBottles = Math.floor(prev.totalOz / HYDRATION.BOTTLE_SIZE)
-  //     const updatedTotal = completedBottles * HYDRATION.BOTTLE_SIZE + newOz
-
-  //     // optimistic update
-  //     const oldTotalOz = prev.totalOz
-  //     const optimisticHydration = { ...prev, totalOz: updatedTotal }
-
-  //     debouncePatchTotalOz(todayKey, updatedTotal).catch((err) => {
-  //       console.error('PATCH failed, reverting. ERR:', err)
-
-  //       // revert both states
-  //       setHydration((prevHydration) => ({
-  //         ...prevHydration,
-  //         totalOz: oldTotalOz,
-  //       }))
-  //       setCurrentBottleOz(oldTotalOz % HYDRATION.BOTTLE_SIZE)
-  //     })
-
-  //     return optimisticHydration
-  //   })
-  // }
 
   // cleanup on unmount
   useEffect(() => {
@@ -150,8 +118,6 @@ const Display = () => {
       }
     }
   }, [])
-
-  // const completedBottles = Math.floor(hydration.totalOz / HYDRATION.BOTTLE_SIZE)
 
   return (
     <>
@@ -173,7 +139,6 @@ const Display = () => {
             {/* <div className={`bottle-overflow-div is-${bottleVisualState}`} /> */}
 
             <Slider.Root
-              key={completedBottles}
               className='bottle-slider-root'
               orientation='vertical'
               step={2}
