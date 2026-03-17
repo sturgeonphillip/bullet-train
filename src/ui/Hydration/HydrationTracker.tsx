@@ -4,7 +4,6 @@ import * as Slider from '@radix-ui/react-slider'
 import type {
   HydrationProps,
   BottleVisualStateProps,
-  // BottleFillStateProps,
 } from '../../types/appTypes'
 import { debouncePatchTotalOunces } from './debouncer/patchTotalOunces'
 import { getTodayKey } from '../../utils/dateMethods'
@@ -65,13 +64,6 @@ export const HydrationTracker = () => {
           : currentBottleOz > NEAR_FULL_OZ
             ? 'near-full'
             : 'mid'
-
-  // const bottleState: BottleFillStateProps =
-  //   currentBottleOz === 0
-  //     ? 'empty'
-  //     : currentBottleOz === HYDRATION.BOTTLE_SIZE
-  //       ? 'full'
-  //       : 'partial'
 
   /* --- --- --- --- handlers --- --- --- --- */
   // live movement: just update
@@ -196,33 +188,3 @@ export const HydrationTracker = () => {
     </>
   )
 }
-
-// load hydration for today
-// useEffect(() => {
-//   const loadData = async () => {
-//     try {
-//       const res = await fetch(
-//         `http://localhost:3001/entries/${todayKey}/hydration`
-//       )
-
-//       if (!res.ok) {
-//         console.log('Failed to fetch hydration data:', res.status)
-//         setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
-//         setCurrentBottleOz(0)
-//       } else {
-//         const data = await res.json()
-
-//         setHydration(data ?? { totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
-
-//         if (data?.totalOz) {
-//           setCurrentBottleOz(data.totalOz % HYDRATION.BOTTLE_SIZE)
-//         }
-//       }
-//     } catch (err) {
-//       console.error('Failed to load hydration data:', err)
-//       setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
-//     }
-//   }
-
-//   loadData()
-// }, [todayKey])

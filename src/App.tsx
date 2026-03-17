@@ -1,7 +1,6 @@
 import './index.css'
 import { Display as Title } from './ui/Title/Display'
 import Entry from './ui/Journal/Display'
-import { HydrationTracker } from './ui/Hydration/HydrationTracker'
 import Errands from './ui/Errands/Display'
 import { Water } from './ui/Water/Display'
 function App() {
@@ -13,7 +12,6 @@ function App() {
           <div className='water-app-border'>
             <Water />
           </div>
-          <HydrationTracker />
 
           <Entry />
 

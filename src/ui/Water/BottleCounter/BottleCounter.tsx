@@ -22,7 +22,7 @@ const BottleCounter = ({
 
   return (
     <>
-      <div className='tally-counter'>
+      <div className='tally-container'>
         {Array.from({ length: completedBottles }).map((_, i) => (
           <BottleTally
             key={i}

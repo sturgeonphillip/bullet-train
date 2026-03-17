@@ -161,7 +161,15 @@ const Display = () => {
         </div>
       </div>
 
-      <div className='water-data'>
+      {/* metrics */}
+      <div className='hydration-metrics'>
+        <div className='current-oz'>
+          {currentBottleOz} / {HYDRATION.BOTTLE_SIZE} oz
+        </div>
+        <div className='total-oz'>
+          Total: {hydration.totalOz} / {hydration.goal} oz
+        </div>
+
         {/* tally zone */}
         <div className='hydration-tallies'>
           <BottleCounter
@@ -173,16 +181,6 @@ const Display = () => {
             }}
             completed={completedBottles}
           />
-        </div>
-
-        {/* metrics */}
-        <div className='hydration-metrics'>
-          <div className='current-oz'>
-            {currentBottleOz} / {HYDRATION.BOTTLE_SIZE} oz
-          </div>
-          <div className='total-oz'>
-            Total: {hydration.totalOz} / {hydration.goal} oz
-          </div>
         </div>
       </div>
     </>
