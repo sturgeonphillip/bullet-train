@@ -21,9 +21,7 @@ const Display = () => {
   const resetTimeoutRef = useRef<number | null>(null)
   const bottleRef = useRef<HTMLDivElement | null>(null)
 
-  const [completedBottles, setCompletedBottles] = useState(
-    Math.floor(hydration.totalOz / HYDRATION.BOTTLE_SIZE)
-  )
+  const completedBottles = Math.floor(hydration.totalOz / HYDRATION.BOTTLE_SIZE)
 
   /** --- --- load --- --- */
   useEffect(() => {
@@ -45,7 +43,6 @@ const Display = () => {
         setHydration(data ?? { totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
         if (data?.totalOz) {
           setCurrentBottleOz(data.totalOz % HYDRATION.BOTTLE_SIZE)
-          setCompletedBottles(Math.floor(data.totalOz / HYDRATION.BOTTLE_SIZE))
         }
       } catch {
         setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
@@ -90,7 +87,6 @@ const Display = () => {
         setTimeout(() => {
           setCurrentBottleOz(0)
         }, 200)
-        setCompletedBottles(bottles + 1)
       }
 
       // optimistic update - revert if
@@ -103,7 +99,6 @@ const Display = () => {
         }))
 
         setCurrentBottleOz(oldTotalOz % HYDRATION.BOTTLE_SIZE)
-        setCompletedBottles(Math.floor(oldTotalOz / HYDRATION.BOTTLE_SIZE))
       })
 
       return { ...prev, totalOz: newTotal }
@@ -177,7 +172,6 @@ const Display = () => {
             dailyTotalOz={hydration.totalOz}
             setDailyTotalOz={(total) => {
               setHydration((prev) => ({ ...prev, totalOz: total }))
-              setCompletedBottles(Math.floor(total / HYDRATION.BOTTLE_SIZE))
             }}
             completed={completedBottles}
           />

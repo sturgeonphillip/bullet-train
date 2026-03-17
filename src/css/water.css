@@ -138,8 +138,9 @@
   position: absolute;
   top: 1px;
   right: 1px;
-  width: 13px;
-  height: 13px;
+  padding: 0;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   border: none;
 }
