@@ -355,7 +355,7 @@
   flex-direction: row-reverse;
 }
 
-/** 
+/**
 via claude:
 Quick mental model for debugging this in the future:
   When something absolutely-positioned jumps out of place, ask:
@@ -364,7 +364,7 @@ Quick mental model for debugging this in the future:
   3. Are `top/left/bottom/right` explicitly set? If not, the element's placement is fragile and will shift when siblings change.
 */
 
-/* 
+/*
 *** BottleTallyComponent ***
   div — tally-item
   button — tally-delete
