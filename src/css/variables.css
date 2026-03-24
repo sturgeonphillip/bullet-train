@@ -29,10 +29,13 @@
 
   --nb-light-pink: #fc9cb4;
   --white-gum: #f8f8f8;
+
   /* bottle palettes */
   --ocean: rgba(8, 140, 170);
-  --ocean-alpha: rgba(8, 140, 170, 0.1);
+  --ocean-alpha: rgba(8, 140, 170, 0.514);
 
+  --lagoon-alpha: rgba(29, 202, 202, 0.741);
+  --lagoon: rgb(29, 202, 202);
   --kapowski: rgba(192, 71, 117);
   --kapowski-alpha: rgba(192, 71, 117, 0.1);
 

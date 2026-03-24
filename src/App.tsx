@@ -9,7 +9,7 @@ function App() {
       <div className='main-page'>
         <Title />
         <div>
-          <div className='water-app-border'>
+          <div className='water-app'>
             <Water />
           </div>
 

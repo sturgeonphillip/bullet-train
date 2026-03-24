@@ -19,7 +19,7 @@ const Display = () => {
     goal: HYDRATION.DEFAULT_GOAL,
   })
   const resetTimeoutRef = useRef<number | null>(null)
-  const bottleRef = useRef<HTMLDivElement | null>(null)
+  // const bottleRef = useRef<HTMLDivElement | null>(null)
 
   const completedBottles = Math.floor(hydration.totalOz / HYDRATION.BOTTLE_SIZE)
 
@@ -120,7 +120,7 @@ const Display = () => {
         {/* bottle interaction */}
         <div className='bottle-main'>
           <div
-            ref={bottleRef}
+            // ref={bottleRef}
             className={`bottle-container cerulean`}
             data-visual={bottleVisualState}
             style={
@@ -146,11 +146,11 @@ const Display = () => {
               <Slider.Track className='bottle-slider-track'>
                 <Slider.Range className={`bottle-slider-range`} />
                 {/* // className={`bottle-slider-range is-${bottleVisualState}`} */}
+                <Slider.Thumb
+                  // className={`bottle-thumb is-${bottleVisualState}`}
+                  className={`bottle-thumb`}
+                />
               </Slider.Track>
-              <Slider.Thumb
-                // className={`bottle-thumb is-${bottleVisualState}`}
-                className={`bottle-thumb`}
-              />
             </Slider.Root>
           </div>
         </div>
