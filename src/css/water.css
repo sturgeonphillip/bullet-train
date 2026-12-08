@@ -1,0 +1,262 @@
+/* *** App *** */
+.water-app {
+  /* border: 2px solid blue; */
+  padding: 2rem 2rem;
+}
+
+/* *** Display *** */
+/* TODO: rename color scheme */
+.cerulean {
+  /* --lagoon-alpha */
+  /* --color-main: var(--nb-super-blue); */
+  --color-main: var(--ocean);
+  --color-thumb: var(--aquatic);
+  --color-empty: var(--ocean-alpha);
+}
+
+.water-tracker {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 0 2rem 0;
+  position: relative;
+  align-items: center;
+  /* gap: 16px; */
+}
+
+/* bottle-main */
+
+.bottle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 6rem;
+}
+
+.bottle-cap {
+  background-color: var(--black);
+  border-radius: 0.2rem;
+  width: 4.3rem;
+  height: 1rem;
+  margin-bottom: -3px;
+  z-index: 1;
+}
+
+.bottle-overflow-div {
+  width: 3.7rem;
+  height: 0.57rem;
+  border-top: 2px solid var(--black);
+  border-left: 2px solid var(--black);
+  border-right: 2px solid var(--black);
+  background-color: var(--color-empty);
+  z-index: 0;
+  margin-bottom: -2px;
+  transition: background-color 200ms ease;
+}
+
+.bottle-cap,
+.bottle-overflow-div {
+  margin-left: 3px;
+}
+
+.bottle-slider-root {
+  height: 11rem;
+  display: flex;
+  flex-direction: column;
+  width: 6rem;
+  position: relative;
+  /* clip-path: inset(0 round 1.15rem 1.15rem 2rem 2rem); */
+}
+
+/*-> bottle frame outline */
+.bottle-slider-track {
+  position: absolute;
+  flex-grow: 1;
+  width: 6rem;
+  background: var(--color-empty);
+  border: 2px solid var(--black);
+  border-top-left-radius: 1.15rem;
+  border-top-right-radius: 1.15rem;
+  border-bottom-left-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+  overflow: hidden;
+}
+
+/*-> water/fill amount */
+.bottle-slider-range {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: var(--color-main);
+}
+
+/*-> drag to set value */
+.bottle-thumb {
+  color: var(--color-focus);
+  width: 6rem;
+  height: 10px;
+  overflow: hidden;
+  /* position: auto; */
+  /* left: 2.95rem; */
+  outline: none;
+  border-radius: 0;
+  display: block;
+  opacity: 1;
+  /* transform: translateX(2%) scale(1); */
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+
+.bottle-slider-track {
+  position: relative;
+}
+
+/* .water-data {} */
+
+.hydration-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+}
+
+.current-oz {
+  font-size: 2rem;
+}
+
+.total-oz {
+  font-size: 1rem;
+}
+
+/* .hydration-tallies {} */
+
+/* *** BottleCounter *** */
+.tally-container {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 15rem;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0 0 0;
+  padding: 0.5rem;
+}
+
+/* *** BottleTally *** */
+.tally-item {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  animation: tally-in 160ms ease-out;
+}
+
+.tally-icon {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+.tally-delete {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  padding: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  background: transparent;
+}
+
+/* *** *** conditional states *** *** */
+.bottle-container[data-visual='empty'] .bottle-thumb {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bottle-container[data-visual='full'] .bottle-overflow-div {
+  background-color: var(--color-main);
+}
+
+/* container glow */
+.bottle-container:hover,
+.bottle-container:active,
+.bottle-container:focus-within {
+  filter: drop-shadow(0 0 12px rgba(197, 197, 197, 0.5));
+}
+
+/* show thumb */
+.bottle-container:hover .bottle-thumb,
+.bottle-container:active .bottle-thumb,
+.bottle-container:focus .bottle-thumb {
+  background-color: var(--color-thumb);
+}
+
+.bottle-thumb:focus-visible {
+  background-color: var(--color-thumb);
+}
+/* .bottle-thumb:focus,
+.bottle-thumb:hover,
+.bottle-thumb:active {
+  background-color: var(--color-thumb);
+} */
+
+/* *** *** UNUSED *** *** */
+/* 
+.bottle-container::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  box-shadow: 0 0 12px rgba(197, 197, 197, 0);
+  base: transparent;
+  transition: box-shadow 200ms ease;
+  pointer-events: none;
+  z-index: -1;
+} */
+
+/* .bottle-tally-icon {
+  height: 4rem;
+  margin: -15px;
+  background: transparent;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+} */
+
+/* .bottle-container:hover::after,
+.bottle-container:active::after,
+.bottle-container:focus-within::after {
+  box-shadow: 0 0 12px rgba(197, 197, 197, 0.5);
+} */
+
+/*
+components and their classes
+*** BottleTally ***
+  div — tally-item
+  button — tally-delete
+  img — tally-icon
+
+*** BottleCounter ***
+  div tally-container
+*/
+
+/* 
+
+The symptom (thumb position diverges from value as value increases) is caused by how you position the thumb. You set a fixed left/width and use absolute positioning but the slider is vertical. Radix positions the thumb with transform translate which you override or mis-handle. Two quick problems in your CSS:
+
+1. You set width: 6rem on .bottle-thumb and left: 2px — that makes the thumb size part of the layout math and shifts its center relative to the track. Radix positions the thumb by setting transform: translateX/Y(...) so a large width or non-zero left will offset it from the intended coordinate. For vertical  
+
+
+*/

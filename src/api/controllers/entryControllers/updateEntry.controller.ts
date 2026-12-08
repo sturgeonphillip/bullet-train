@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { Request, Response } from 'express'
 
 import { handleError } from '../../../utils/errorHandler'
-import { EntryProps } from '../../factories'
+import { EntryProps } from '../../../types/appTypes'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -16,7 +16,7 @@ export const updateEntry = async (req: Request, res: Response) => {
     const entryKey = req.params.date
     // const updatedRoutines = req.body.routines;
 
-    // console.log('UPDATEDROUTINES', updatedRoutines);
+    // console.log('UPDATED ROUTINES', updatedRoutines);
     let existingData: { [key: string]: EntryProps } = {}
 
     try {

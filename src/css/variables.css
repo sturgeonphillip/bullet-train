@@ -1,0 +1,109 @@
+/* root colors, spacing, typography variables */
+:root {
+  /* base colors */
+  --bg-dark: rgb(57, 54, 54);
+  --bg-dark-detail: rgba(73, 73, 73);
+  --black: rgba(0, 0, 0);
+  --delete: rgba(214, 22, 22);
+
+  /* TODO: fix colors already applied in rgb */
+  --wash: rgb(235, 235, 235);
+  --metal: rgb(136, 136, 136);
+  --rock: rgb(55, 55, 55);
+
+  --aquatic: rgba(24, 190, 228);
+  --blueberry: rgba(74, 174, 246);
+  --flume: rgba(100, 108, 255);
+  --flush: rgba(172, 54, 221);
+  --flushya: rgba(245, 0, 188);
+  --river: rgb(49, 102, 147);
+
+  /* 997h South Beach */
+  --nb-black: #101010;
+  --nb-dark-blue: #139bb6;
+  --nb-super-blue: #128ebb;
+  --nb-mid-blue: #1080c0;
+  --nb-light-blue: #59cfefff;
+  --nb-super-pink: #f83868;
+  --nb-mid-pink: #fa6a8e;
+
+  --nb-light-pink: #fc9cb4;
+  --white-gum: #f8f8f8;
+
+  /* bottle palettes */
+  --ocean: rgba(8, 140, 170);
+  --ocean-alpha: rgba(8, 140, 170, 0.514);
+
+  --lagoon-alpha: rgba(29, 202, 202, 0.741);
+  --lagoon: rgb(29, 202, 202);
+  --kapowski: rgba(192, 71, 117);
+  --kapowski-alpha: rgba(192, 71, 117, 0.1);
+
+  --tangerine: rgba(237, 126, 33);
+  --tangerine-alpha: rgba(196, 114, 46, 0.2);
+
+  --melon: rgb(63, 171, 9);
+  --melon-alpha: rgba(150, 237, 107, 0.1);
+
+  --auburn: rgba(229, 87, 79);
+  --auburn-alpha: rgba(229, 87, 79, 0.75);
+
+  --bottle-overflow-div: rgba(0, 0, 0);
+
+  /* shadows */
+  --shadow-light: 0 5px 7px rgba(0, 0, 0, 0.08);
+  --shadow-heavy: 0 10px 12px rgba(0, 0, 0, 0.1);
+  --react-ds: rgba(97, 218, 251, 0.667);
+  --vite-ds: rgba(100, 108, 255, 0.667);
+
+  /* TODO: find a place for individual classes */
+  /* fonts */
+  /*
+    Acme
+    Lato (but i don't like the g)
+    Helvetica Rounded
+    ITC Avant Garde Gothic
+    Futura Now (https://www.myfonts.com/a/font/content/perfect-font-pairings/futura-now-font-monotype-imaging)
+
+    Tensile (https://www.fontcanyon.com/tensile-font/)
+
+    Moderna Grotesque (https://www.myfonts.com/collections/moderna-grotesque-font-latinotype?queryId=&eventName=Product%20Clicked&index=universal_search_data&objectIDs=MTA0MzE3NV80NjA0OThfMTc1MzEyMTczNA&positions=2&inline=true&userquery=moderna)
+
+    Peace & Houston Extra Bold (https://www.whatfontis.com/FF_Peace-Houston-Extra-Bold.font?text=997)
+  */
+
+  /* *** spacing *** */
+  --radius: 13px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* fonts */
+  --font-xs: 0.75rem;
+  --font-sm: 0.875rem;
+  --font-md: 1rem;
+  --font-lg: 1.25rem;
+  --font-xl: 1.5rem;
+  --font-primary: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+  /* mobile-first breakpoints */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* touch-friendly sizes */
+  --touch-target: 44px;
+  --touch-target-small: 32px;
+
+  /* mobile-specific spacing */
+  --mobile-padding: 1rem;
+  --mobile-gap: 0.75;
+
+  /* font-scaling for mobile */
+  --font-scale-mobile: 0.875;
+  --font-scale-tablet: 1;
+  --font-scale-desktop: 1.125;
+}

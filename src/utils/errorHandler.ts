@@ -16,6 +16,14 @@ export function handleError(
     errorMessage = error.message
   }
 
+  console.error('=== handleError called ===')
+  console.error('Message:', defaultMessage)
+  console.error('Error:', error)
+  console.error(
+    'Error stack:',
+    error instanceof Error ? error.stack : 'No stack'
+  )
+
   res.status(500).json({
     message: errorMessage,
     error: error instanceof Error ? error.stack : {},

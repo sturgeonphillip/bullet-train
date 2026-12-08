@@ -1,3 +1,4 @@
+// src/types/appTypes.ts
 import { Dispatch, SetStateAction } from 'react'
 import { WizardStateEnum } from './enums'
 
@@ -36,6 +37,7 @@ export interface MissingShapeProps {
 
 /** Errand types */
 export interface ErrandProps {
+  idx?: number
   id: string
   edit?: boolean
   name: string
@@ -53,10 +55,14 @@ export interface EntryProps {
   date: string
   hydration?: HydrationProps
   notes?: string | NoteProps
-  routines: RoutineProps[]
+  routines: RoutineProps[] // | any[](?)
 }
 
-// rename from EntriesObjectProps
+export interface EntriesObjectProps {
+  [date: string]: EntryProps
+}
+
+/** Entry is stored in db by date (or dateKey) */
 export interface EntriesArchiveProps {
   [date: string]: EntryProps
 }
@@ -65,11 +71,33 @@ export interface EntriesArchiveProps {
 export interface HydrationProps {
   goal?: number
   totalOz: number
-  // TODO: why add?
-  // updated?: number
 }
 
-// TODO: how will I integrate this (if at all?)
+export type BottleVisualStateProps =
+  | 'empty'
+  | 'near-empty'
+  | 'mid'
+  | 'near-full'
+  | 'full'
+
+export type BottleFillStateProps = 'empty' | 'partial' | 'full'
+
+export interface BottleCounterProps {
+  dateKey: string
+  dailyTotalOz: number
+  setDailyTotalOz: (oz: number) => void
+  bottleSize?: number
+  completed: number
+}
+
+export interface BottleTallyProps
+  extends React.ImgHTMLAttributes<HTMLImageElement> {
+  size?: number | string
+  onRemove: () => void
+  completed: number
+}
+
+// TODO: save for future - how will I integrate this (if at all?)
 export interface NoteProps {
   content: string
   format?: 'plain' | 'markdown'
@@ -96,4 +124,9 @@ export interface RoutineListProps {
 // the evolution of routine lists
 export interface RoutineListHistoryProps {
   [date: string]: RoutineListProps
+}
+
+// TODO: ListProps used only in sortTimeKeyRoutine and sortStringKeyRoutine (both of which functions might be unnecessary)
+export interface ListProps {
+  [dateKey: string]: string[]
 }

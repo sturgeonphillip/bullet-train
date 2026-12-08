@@ -1,5 +1,6 @@
 import { OptionsShapeProps } from '../../types/appTypes'
 import { WizardStateEnum } from '../../types/enums'
+
 const OptionsShape = ({
   inputDate,
   candidates,
@@ -56,9 +57,11 @@ const OptionsShape = ({
           <div className='option-card'>
             <h3>Use list from {formatDate(after.date)}</h3>
             <ul className=''>
-              {after.routines.slice(0, 3).map((routine, index) => (
-                <li key={index}>{routine}</li>
-              ))}
+              {after.routines
+                .slice(0, 3)
+                .map((routine: string, index: number) => (
+                  <li key={index}>{routine}</li>
+                ))}
               {after.routines.length > 3 && (
                 <li>... and {after.routines.length - 3} more</li>
               )}

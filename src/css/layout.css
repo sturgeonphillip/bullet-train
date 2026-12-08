@@ -1,0 +1,92 @@
+/* display container intended specifically for old bottle layout */
+.display-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mobile-gap);
+  width: 100%;
+  max-width: 100%;
+  margin: auto;
+  padding: 0 var(--mobile-padding);
+}
+
+/* small tablets */
+@media (min-width: 576px) {
+  .display-container {
+    max-width: 540px;
+    gap: 1rem;
+  }
+}
+
+/* tablets */
+@media (min-width: 768px) {
+  .display-container {
+    max-width: 720px;
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+/* desktop */
+@media (min-width: 1024px) {
+  .display-container {
+    max-width: 300px;
+    gap: 2rem;
+  }
+}
+
+/* row layout
+@media (min-width: 768px) {
+  .display-container {
+    flex-direction: row;
+  }
+} */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--mobile-padding);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    padding: 1.5rem;
+  }
+}
+
+/* ===============================
+ Mobile-First Responsive Breakpoints
+================================ */
+
+/* base/mobile (default)
+  - widths up to 375px
+  - all styles outside media queries apply here
+*/
+
+@media (max-width: 320px) {
+  body {
+    font-size: 14px;
+  }
+  .card {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+  body {
+    font-size: 15px;
+  }
+  .display {
+    margin: 0 20px;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+  .card {
+    padding: 1.5rem;
+  }
+}

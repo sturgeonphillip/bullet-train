@@ -1,7 +1,7 @@
 import {
   AdjacentListsResultProps,
   RoutineListHistoryProps,
-} from '../../../../types/app'
+} from '../../../types/appTypes'
 import { apiClient, ApiError } from './apiClient'
 
 function findAdjacentDates(

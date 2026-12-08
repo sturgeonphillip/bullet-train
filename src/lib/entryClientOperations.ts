@@ -1,8 +1,8 @@
-import { EntryProps } from '../../../types/appTypes'
-import { apiClient, ApiError } from './apiClient'
-import { createEntry } from './routineUtils'
-import { getUTCDateKey } from '../../../utils/dateUtils'
-import { getAdjacentLists } from './adjacentLists'
+import { EntryProps } from '../types/appTypes'
+import { apiClient, ApiError } from '../ui/Journal/operations/apiClient'
+import { createEntry } from './factories'
+import { getAdjacentLists } from '../ui/Journal/operations/adjacentLists'
+import { getTodayKey } from '../utils/dateMethods'
 
 export async function fetchOrCreateTodayEntry(): Promise<EntryProps | null> {
   try {
@@ -13,7 +13,7 @@ export async function fetchOrCreateTodayEntry(): Promise<EntryProps | null> {
     }
 
     // if no entry exists, create one based on most recent list
-    const today = getUTCDateKey()
+    const today = getTodayKey()
     const adjacentLists = await getAdjacentLists(today)
 
     // use most recent list (before) if available, otherwise empty
@@ -38,17 +38,9 @@ export async function createEntryFromRoutines(
     const entry = createEntry(routines, date)
     return await apiClient.createEntry(date, entry)
   } catch (err) {
-    console.error('Error createing entry from routines:', err)
+    console.error('Error creating entry from routines:', err)
     throw new ApiError({
       message: 'Failed to create entry.',
     })
   }
 }
-
-/**
- * createEntry
- * createErrand
- * createRoutine
- * createRoutineList
- * createToday
- */

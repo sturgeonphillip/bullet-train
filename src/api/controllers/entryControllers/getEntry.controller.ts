@@ -55,8 +55,7 @@ export const getEntryRoutine = async (req: Request, res: Response) => {
   }
 }
 
-// GET and POST revision
-// assumes a function to get an entry by date
+// TODO do I need getEntryByDate if I already have getEntry or should I just rework it?
 export const getEntryByDate = async (date: string) => {
   try {
     const data = await fs.readFile(filePath, 'utf8')
@@ -69,5 +68,4 @@ export const getEntryByDate = async (date: string) => {
   }
 }
 
-// TODO: clean out all console.log() statements
 // TODO: write meaningful error statements and healthy comments

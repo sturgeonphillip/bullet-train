@@ -1,23 +1,4 @@
-export interface ListProps {
-  [dateKey: string]: string[]
-}
-
-export interface RoutineProps {
-  id: string
-  name: string
-  complete: boolean
-  timestamp: number
-}
-
-export interface EntryProps {
-  id: string
-  date: string
-  routines: RoutineProps[]
-}
-
-export interface EntriesObjectProps {
-  [date: string]: EntryProps
-}
+import type { EntriesObjectProps, ListProps } from '../types/appTypes'
 
 export function sortEntries(entriesObject: EntriesObjectProps) {
   const entriesArray = Object.entries(entriesObject)
@@ -41,6 +22,7 @@ export function sortRecords(recordsObject: WaterRecordProps) {
   return sortedRecords
 }
 
+// TODO: reevaluate necessity of this function - currently not implemented.
 // returns array of tuples from obj entries, keys as unix epoch numbers
 export function sortTimeKeyRoutine(listObject: ListProps) {
   return Object.entries(listObject)

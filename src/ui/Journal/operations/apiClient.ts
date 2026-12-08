@@ -51,24 +51,24 @@ class ApiClient {
 
   async fetchEntry(date: string): Promise<EntryProps | null> {
     try {
-      return await this.request<EntryProps>(`/entry/${date}`)
+      return await this.request<EntryProps>(`/entries/${date}`)
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
-        return null // entry doesn't exist, which is valid
+        return null // entry doesn't exist, which is technically valid
       }
       throw err
     }
   }
 
   async createEntry(date: string, entry: EntryProps): Promise<EntryProps> {
-    return await this.request<EntryProps>(`/entry/${date}`, {
+    return await this.request<EntryProps>(`/entries/${date}`, {
       method: 'POST',
       body: JSON.stringify(entry),
     })
   }
 
   async updateEntry(date: string, entry: EntryProps): Promise<EntryProps> {
-    return await this.request<EntryProps>(`/entry/${date}`, {
+    return await this.request<EntryProps>(`/entries/${date}`, {
       method: 'PATCH',
       body: JSON.stringify(entry),
     })

@@ -1,17 +1,14 @@
+// TODO: compare getToday to getEntry to check for redundancy
 import fs from 'node:fs/promises'
 import path, { dirname } from 'path'
 import { fileURLToPath } from 'node:url'
 import { Request, Response } from 'express'
 import { handleError } from '../../../utils/errorHandler'
 
-import {
-  dateKey,
-  createEntry,
-  EntryProps,
-  RoutineProps,
-  EntriesObjectProps,
-} from '../../factories'
 import { sortEntries } from '../../../utils/sortEntries'
+import { getTodayKey } from '../../../utils/dateMethods'
+import { EntryProps, RoutineProps } from '../../../types/appTypes'
+import { createEntry } from '../../../lib/factories'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -20,7 +17,7 @@ const filePath = path.join(__dirname, '../../../../db/entries.json')
 
 export const handleToday = async (_req: Request, res: Response) => {
   try {
-    const entryDate = dateKey()
+    const entryDate = getTodayKey()
     const dataExists = await checkIfDataExists(entryDate)
 
     if (!dataExists) {
@@ -134,7 +131,7 @@ async function getMostRecentExistingEntry() {
 }
 
 async function writeToDatabase(entry: EntryProps, entryDate: string) {
-  let existingData: EntriesObjectProps = {}
+  let existingData = {}
 
   try {
     const content = await fs.readFile(filePath, 'utf8')

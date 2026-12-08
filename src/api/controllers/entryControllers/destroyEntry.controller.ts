@@ -5,7 +5,7 @@ import { Request, Response } from 'express'
 
 import { handleError } from '../../../utils/errorHandler'
 // import { sortEntries } from '../../../utils/sortEntries';
-import { EntryProps } from '../../factories'
+import { EntryProps } from '../../../types/appTypes'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -68,11 +68,9 @@ export const destroyEntryRoutine = async (req: Request, res: Response) => {
       }
     }
 
-    console.log('EXISTINGDATA', existingData)
     if (Object.prototype.hasOwnProperty.call(existingData, entryKey)) {
       const entry: EntryProps = existingData[entryKey]
 
-      console.log('ENTRY', entry)
       const routineIndex = entry.routines.findIndex(
         (routine) => routine.id === routineId
       )
@@ -81,14 +79,11 @@ export const destroyEntryRoutine = async (req: Request, res: Response) => {
         // remove the routine from the array of routines
         entry.routines.splice(routineIndex, 1)
 
-        console.log('SPLICE', entry)
-
         // update entry in existingData object
         existingData[entryKey] = entry
 
         // write updated data back to the file
-        console.log('writing updates:')
-        console.log(JSON.stringify(existingData))
+
         await fs.writeFile(filePath, JSON.stringify(existingData), 'utf8')
         res.status(204).send()
       } else {

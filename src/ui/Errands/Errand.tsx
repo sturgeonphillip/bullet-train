@@ -3,6 +3,7 @@ import { ErrandProps } from '../../types/appTypes'
 import { DetailDrop } from './DetailDrop'
 
 const Errand = ({
+  idx,
   id,
   name,
   complete,
@@ -33,26 +34,33 @@ const Errand = ({
           className={detail === true ? 'errand-li-dropped' : 'errand-li'}
         >
           <div className='errand-checkbox-p-div'>
-            <input
+            {/* <input
               type='checkbox'
               id={id}
               checked={complete}
               onChange={handleToggle}
-            />
+            /> */}
             <p
               className='errand-name-p'
               onClick={() => setDetail(!detail)}
             >
-              {name}
+              {idx! + 1}. {name}
             </p>
           </div>
-          <button
+          {/* <button
             onClick={handleDelete}
             className='errand-delete-button'
           >
             x
-          </button>
+          </button> */}
+          <input
+            type='checkbox'
+            id={id}
+            checked={complete}
+            onChange={handleToggle}
+          />
         </li>
+
         <div>
           {detail && (
             <DetailDrop
@@ -61,7 +69,7 @@ const Errand = ({
               complete={complete}
               timeAssigned={timeAssigned}
               timeExecuted={timeExecuted}
-              onDelete={onDelete}
+              onDelete={handleDelete}
             />
           )}
         </div>

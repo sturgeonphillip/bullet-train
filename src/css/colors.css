@@ -1,4 +1,337 @@
+/* =========================
+   colors.css
+========================= */
 :root {
-  --aquatic: rgb(24, 190, 228);
-  --fuchsia: rgb(245, 0, 188);
+  /* General colors */
+  --aquatic: 24, 190, 228;
+  --bg-dark: 36, 36, 36;
+  --bg-dark-detail: 15, 15, 15;
+  --bg-dark-detail-alpha: 0.75;
+  --black: 0, 0, 0;
+  --blueberry: 8, 97, 170;
+  --delete: 214, 22, 22;
+  --flume: 100, 108, 255;
+  --flush: 172, 54, 221;
+  --fuchsia: 245, 0, 188;
+  --river: 33, 53, 71;
+  --stone: 136, 136, 136;
+  --whitewash: 249, 249, 249;
+  --whitewash-alpha: 0.87;
+
+  /* Bottles */
+  --ocean: 8, 140, 170;
+  --ocean-alpha: 0.75;
+  --kapowski: 234, 127, 145;
+  --kapowski-alpha: 0.75;
+  --melon: 150, 237, 107;
+  --melon-alpha: 0.75;
+  --tangerine: 253, 150, 47;
+  --tangerine-alpha: 0.75;
+
+  --ocean-thumb: 8, 140, 170;
+  --kapowski-thumb: 254, 47, 90;
+  --melon-thumb: 63, 171, 9;
+  --tangerine-thumb: 248, 93, 6;
+
+  --bottle-overflow-div: 0, 0, 0;
+
+  /* Drop shadows */
+  --react-ds: rgba(97, 218, 251, 0.667);
+  --vite-ds: rgba(100, 108, 255, 0.667);
+}
+
+/* =========================
+   Base styles
+========================= */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: rgba(var(--whitewash), var(--whitewash-alpha));
+  background-color: rgb(var(--bg-dark));
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  text-decoration: none;
+  color: rgba(var(--whitewash), 0.87);
+}
+
+a:hover {
+  color: var(--fuchsia);
+}
+
+button {
+  border: 1px solid #373737;
+  border-radius: 13px;
+  box-shadow:
+    0 10px 12px rgba(0, 0, 0, 0.1),
+    0 5px 7px rgba(0, 0, 0, 0.08);
+
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 500;
+
+  padding: 0.25em 0.5em;
+  transition:
+    border-color 0.25s,
+    opacity 0.25s;
+}
+
+button:hover {
+  opacity: 0.65;
+  border-color: var(--fuchsia);
+}
+
+/* =========================
+   Typography
+========================= */
+.acme {
+  font-family: 'Acme', sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+/* =========================
+   Images
+========================= */
+img {
+  border-radius: 15px;
+  max-width: 500px;
+  max-height: 100%;
+  background-color: #f0f0f0;
+  box-shadow:
+    0 10px 12px rgba(0, 0, 0, 0.1),
+    0 5px 7px rgba(0, 0, 0, 0.08);
+  margin: 20px;
+}
+
+/* =========================
+   Clock
+========================= */
+.clock {
+  font-style: italic;
+  background: linear-gradient(
+    to right,
+    rgb(var(--aquatic)),
+    rgb(var(--aquatic)),
+    rgb(var(--aquatic)),
+    rgb(var(--aquatic)),
+    rgb(var(--fuchsia)),
+    rgb(var(--fuchsia)),
+    rgb(var(--fuchsia))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   Errands
+========================= */
+
+/*
+.errands-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.errands-container ul {
+  padding: 0;
+  width: 300px;
+}
+
+.errand-li,
+.errand-li-dropped,
+.errand-checkbox-p-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  color: rgb(var(--aquatic));
+  width: 100%;
+}
+
+.errand-li input[type='checkbox'] {
+  margin-right: 20px;
+}
+
+.errand-name-p {
+  text-align: left;
+  padding: 0 5px;
+  cursor: pointer;
+}
+
+.detail-container-div {
+  background-color: rgba(var(--bg-dark-detail), var(--bg-dark-detail-alpha));
+  border-radius: 0 0 10px 10px;
+  position: relative;
+  width: 300px;
+  overflow-y: auto;
+  border: 1px solid black;
+}
+
+.detail-container-div .table-b {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.detail-container-div .table-b tr:nth-child(odd) {
+  background-color: rgb(var(--aquatic));
+}
+
+.detail-container-div .table-b th {
+  padding-left: 7px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.detail-container-div .table-b td {
+  font-style: italic;
+  padding-right: 8px;
+  text-align: right;
+}
+  */
+
+/* =========================
+   Hydration Tracker
+========================= */
+.hydration-tracker {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.bottle-container-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 10px 0 10px;
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.bottle-container-div:hover > .bottle-slider-root,
+.bottle-container-div:active > .bottle-slider-root,
+.bottle-container-div:focus > .bottle-slider-root {
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(197, 197, 197, 0.5);
+}
+
+.bottle-cap-div {
+  background-color: rgb(var(--black));
+  border-radius: 3px;
+  width: 76px;
+  height: 20px;
+  margin-bottom: 2px;
+}
+
+.bottle-overflow-div {
+  position: absolute;
+  margin-top: 18px;
+  width: 65px;
+  height: 3px;
+  border-top: 2px solid rgb(var(--black));
+  border-left: 2px solid rgb(var(--black));
+  border-right: 2px solid rgb(var(--black));
+  background-color: rgb(var(--bottle-overflow-div));
+  display: block;
+  z-index: 10;
+}
+
+.bottle-slider-root {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 11rem;
+}
+
+.bottle-slider-track {
+  background-color: transparent;
+  border: 2px solid rgb(var(--black));
+  border-radius: 0.75rem;
+  box-shadow: 0 0 2px rgba(197, 197, 197, 0.25);
+  flex-grow: 1;
+  width: 100px;
+  position: relative;
+}
+
+.bottle-slider-range {
+  background-color: rgba(var(--aquatic), 0.75);
+  box-shadow: -2px 0 0 0 rgb(var(--black));
+  position: absolute;
+  width: 100px;
+  left: 0;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* =========================
+   App & Logo
+========================= */
+#root {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em var(--vite-ds));
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em var(--react-ds));
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+.read-the-docs {
+  color: rgb(var(--stone));
+}
+.display {
+  margin: 0 50px;
+}
+
+/* =========================
+   Dark / Light mode
+========================= */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: rgb(var(--river));
+    background-color: rgba(var(--whitewash), var(--whitewash-alpha));
+  }
+  button {
+    background-color: rgba(var(--whitewash), var(--whitewash-alpha));
+  }
 }

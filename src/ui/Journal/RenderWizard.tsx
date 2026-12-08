@@ -1,13 +1,22 @@
-import { WizardStateEnum } from '../../types/enums'
+/** File not in use - structure evolved to become Journal/Display */
+/** Updated file names from 'Display<comp>' to '<comp>Shape' */
 import DisplayEntry from './DisplayEntry'
 import DisplayMissing from './DisplayMissing'
 import DisplayListOption from './DisplayListOption'
+import { WizardStateEnum } from '../../types/enums'
 
 const RenderWizard = () =>
-  // loading?: unknown, // React.SetStateAction,
-  // wizard?: unknown, // React.SetStateAction
-  // entry
-  // entry
+  /**
+   * loading
+   * wizard
+   * entryDate
+   * entry
+   * setEntry
+   * handleMissingEntry
+   * adjacentLists
+   * setWizard
+   * handleCreateEntry
+   */
   {
     if (loading) {
       return <div className='loading'>Loading...</div>

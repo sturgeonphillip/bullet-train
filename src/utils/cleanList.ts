@@ -58,23 +58,11 @@ async function processData(filePath: string) {
     const data = JSON.parse(jsonData)
 
     const cleanedData = await clearDups(data)
-    console.log(cleanedData) // process further at this point
+    // process further at this point
+    console.log(cleanedData)
   } catch (err) {
     console.error(`Error reading or processing data: ${err}`)
   }
 }
 
 processData(filePath)
-
-// const originalLength = Object.entries(data).length;
-// const clean = clearDups(data);
-// const modifiedLength = Object.entries(clean).length;
-
-// console.log(
-//   'original:',
-//   originalLength,
-//   'modified',
-//   modifiedLength,
-//   'clean',
-//   clean
-// );

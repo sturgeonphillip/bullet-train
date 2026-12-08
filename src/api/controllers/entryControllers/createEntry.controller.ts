@@ -2,14 +2,14 @@ import fs from 'node:fs/promises'
 import path, { dirname } from 'path'
 import { fileURLToPath } from 'node:url'
 import { Request, Response } from 'express'
-import { handleError } from '../../../utils/errorHandler'
-import { sortEntries } from '../../../utils/sortEntries'
-import {
-  createEntry,
+import type {
   EntryProps,
   RoutineProps,
   EntriesObjectProps,
-} from '../../factories'
+} from '../../../types/appTypes'
+import { handleError } from '../../../utils/errorHandler'
+import { sortEntries } from '../../../utils/sortEntries'
+import { createEntry } from '../../../lib/factories'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)

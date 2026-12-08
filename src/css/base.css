@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://db.onlinewebfonts.com/c/6702db4f71bea9c3f5352cf71a123452?family=Watchtower+Academy');
+
+/* reset + shared element styles */
+:root {
+  font-family: var(--font-primary);
+  line-height: 1.15;
+
+  color-scheme: light dark;
+  color: var(--wash);
+  background-color: var(--bg-dark);
+  /* font-synthesis: none; */
+  text-rendering: optimizeLegibility;
+
+  /* -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; */
+}
+
+body {
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-size: calc(var(--font-md) * var(--font-scale-mobile));
+}
+
+a {
+  color: var(--aquatic);
+  font-weight: 400;
+  text-decoration: none;
+  /* cursor: default; */
+}
+
+a:hover {
+  color: var(--river);
+  font-weight: 500;
+}
+
+a:visited {
+  color: var(--blueberry);
+}
+
+/* TODO: improve button shape, size, shadow */
+button {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--metal);
+  border-radius: var(--radius);
+  background-color: var(--rock);
+  box-shadow: var(--shadow-heavy), var(--shadow-light);
+
+  font-size: 1em;
+  font-family: inherit;
+  text-decoration: none;
+
+  /* cursor: default; */
+}
+
+button:hover {
+  /* border-color: var(--river); */
+  opacity: 0.65;
+}
+
+button:focus,
+button:focus-visible {
+  /* outline: 4px auto -webkit-focus-ring-color; */
+}
+
+img {
+  border-radius: 15px;
+  max-width: 500px;
+  max-height: 100vh;
+  background-color: var(--wash);
+  box-shadow: var(--shadow-heavy), var(--shadow-light);
+  margin: 20px;
+}
+
+/* tablet */
+@media (min-width: 768px) {
+  body {
+    margin: 2rem;
+    font-size: calc(var(--font-md) * var(--font-scale-tablet));
+  }
+}
+
+/* desktop */
+@media (min-width: 1024px) {
+  body {
+    font-size: calc(var(--font-md) * var(--font-scale-desktop));
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: var(--river);
+    background-color: var(--wash);
+  }
+  a:hover {
+    border-color: var(--flume);
+  }
+  button {
+    background-color: var(--metal);
+  }
+
+  button:hover {
+    border-color: var(--river);
+    opacity: 0.65;
+  }
+}

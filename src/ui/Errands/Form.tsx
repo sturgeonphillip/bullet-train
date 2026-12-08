@@ -1,5 +1,5 @@
 import { useState, FormEvent } from 'react'
-import { createErrand } from '../../assets/assets'
+import { createErrand } from '../../lib/factories'
 interface FormProps {
   onNewErrandAdd: () => void
 }

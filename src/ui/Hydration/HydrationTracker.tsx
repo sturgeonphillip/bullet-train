@@ -1,113 +1,190 @@
-import { useState, useEffect } from 'react'
-import { v4 as uuid } from 'uuid'
-import { HydrationBottle } from './HydrationBottle'
+// HydrationTracker.tsx
+import { useRef, useState, useEffect } from 'react'
+import * as Slider from '@radix-ui/react-slider'
+import type {
+  HydrationProps,
+  BottleVisualStateProps,
+} from '../../types/appTypes'
 import { debouncePatchTotalOunces } from './debouncer/patchTotalOunces'
-import './hydration.css'
-import { getTodayKey } from '../../utils/dateUtils'
+import { getTodayKey } from '../../utils/dateMethods'
 
-export interface BottleStateProps {
-  id: string
-  ounces: number
-  capacity: number
-  complete: boolean
-}
+import { HYDRATION } from '../../types/enums'
+import { BottleCounter } from './BottleCounter'
 
-export interface DayLogProps {
-  dateKey: string
-  bottles: BottleStateProps[]
-  totalOunces: number
-}
-
-const createBottle = (): BottleStateProps => {
-  return {
-    id: uuid(),
-    ounces: 0,
-    capacity: 32,
-    complete: false,
-  }
-}
-
-// TODO: fix to replace with import, centralize utils(?)
-const todayKey = getTodayKey() // uses PDT-local time
-
-function fillBottlesSequentially(
-  total: number,
-  bottleCount = 4,
-  capacity = 32
-): BottleStateProps[] {
-  const bottles: BottleStateProps[] = []
-  let remaining = total
-
-  for (let i = 0; i < bottleCount; i++) {
-    const fill = Math.min(remaining, capacity)
-    bottles.push({
-      id: uuid(),
-      ounces: fill,
-      capacity,
-      complete: fill === capacity,
-    })
-
-    remaining -= fill
-  }
-
-  return bottles
-}
+const NEAR_EMPTY_OZ = 4
+const NEAR_FULL_OZ = HYDRATION.BOTTLE_SIZE - 4
 
 export const HydrationTracker = () => {
-  const [bottles, setBottles] = useState<BottleStateProps[]>(
-    Array.from({ length: 4 }, createBottle)
-  )
+  const todayKey = getTodayKey()
+  const [hydration, setHydration] = useState<HydrationProps>({
+    totalOz: 0,
+    goal: HYDRATION.DEFAULT_GOAL,
+  })
 
+  const [currentBottleOz, setCurrentBottleOz] = useState(0)
+
+  const resetTimeoutRef = useRef<number | null>(null)
+
+  /* --- --- --- --- load --- --- --- --- */
   useEffect(() => {
-    const loadHydrationData = async () => {
+    const loadData = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/hydration/${todayKey}`)
+        const res = await fetch(
+          `http://localhost:3001/entries/${todayKey}/hydration`
+        )
 
-        if (!res.ok) return
+        if (!res.ok) {
+          setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
+          setCurrentBottleOz(0)
+          return
+        }
 
         const data = await res.json()
-        const splitBottles = fillBottlesSequentially(data.totalOunces, 4)
+        setHydration(data ?? { totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
 
-        setBottles(splitBottles)
-      } catch (err) {
-        console.error('Failed to load hydration data:', err)
+        if (data?.totalOz) {
+          setCurrentBottleOz(data.totalOz % HYDRATION.BOTTLE_SIZE)
+        }
+      } catch {
+        setHydration({ totalOz: 0, goal: HYDRATION.DEFAULT_GOAL })
       }
     }
 
-    loadHydrationData()
-  }, [])
+    loadData()
+  }, [todayKey])
 
-  const updateBottle = (index: number, newOunces: number) => {
-    setBottles((prev) => {
-      const updated = [...prev]
+  /* --- --- --- --- visual state --- --- --- --- */
+  const bottleVisualState: BottleVisualStateProps =
+    currentBottleOz === 0
+      ? 'empty'
+      : currentBottleOz === HYDRATION.BOTTLE_SIZE
+        ? 'full'
+        : currentBottleOz < NEAR_EMPTY_OZ
+          ? 'near-empty'
+          : currentBottleOz > NEAR_FULL_OZ
+            ? 'near-full'
+            : 'mid'
 
-      updated[index] = {
-        ...updated[index],
-        ounces: newOunces,
-        complete: newOunces === updated[index].capacity,
+  /* --- --- --- --- handlers --- --- --- --- */
+  // live movement: just update
+  const handleSliderChange = (newOz: number) => {
+    if (resetTimeoutRef.current) {
+      clearTimeout(resetTimeoutRef.current)
+      resetTimeoutRef.current = null
+    }
+
+    setCurrentBottleOz(newOz)
+  }
+
+  // commit on release: update totals
+  const handleSliderCommit = (newOz: number) => {
+    setCurrentBottleOz(newOz)
+
+    setHydration((prev) => {
+      const completedBottles = Math.floor(prev.totalOz / HYDRATION.BOTTLE_SIZE)
+
+      const newTotal = completedBottles * HYDRATION.BOTTLE_SIZE + newOz
+
+      if (newOz === HYDRATION.BOTTLE_SIZE) {
+        // if full, briefly delay reset, allowing slider to be visually at max
+        setTimeout(() => {
+          setCurrentBottleOz(0)
+        }, 200)
       }
 
-      const newTotal = updated.reduce((sum, b) => sum + b.ounces, 0)
+      /** optimistic update */
+      const oldTotal = prev.totalOz
+      const optimisticHydration = { ...prev, totalOz: newTotal }
 
-      debouncePatchTotalOunces(todayKey, newTotal)
+      debouncePatchTotalOunces(todayKey, newTotal).catch((err) => {
+        console.error('PATCH failed, reverting:', err)
 
-      return updated
+        // revert both states
+        setHydration((prevHydration) => ({
+          ...prevHydration,
+          totalOz: oldTotal,
+        }))
+        setCurrentBottleOz(oldTotal % HYDRATION.BOTTLE_SIZE)
+      })
+
+      return optimisticHydration
     })
   }
 
-  const totalOunces = bottles.reduce((sum, b) => sum + b.ounces, 0)
+  // cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (resetTimeoutRef.current) {
+        clearTimeout(resetTimeoutRef.current)
+      }
+    }
+  }, [])
+
+  const completedBottles = Math.floor(hydration.totalOz / HYDRATION.BOTTLE_SIZE)
+
+  const colorClass = 'blue'
 
   return (
-    <div className='hydration-tracker'>
-      {bottles.map((bottle, i) => (
-        <HydrationBottle
-          key={bottle.id}
-          index={i}
-          ounces={bottle.ounces}
-          onChange={(v: number) => updateBottle(i, v)}
-        />
-      ))}
-      <p className='hydration-total'>Total: {totalOunces} oz</p>
-    </div>
+    <>
+      <div className='hydration-tracker'>
+        {/* main interaction zone */}
+        <div className='hydration-main'>
+          <div
+            className={`boottle-container ${colorClass}`}
+            data-visual={bottleVisualState}
+          >
+            {/* interactive bottle slider */}
+            <div className={'boottle-cap'} />
+            <div className={`boottle-overflow-div is-${bottleVisualState}`} />
+
+            <Slider.Root
+              className='boottle-slider-root'
+              orientation='vertical'
+              step={2}
+              value={[currentBottleOz]}
+              min={0}
+              max={HYDRATION.BOTTLE_SIZE}
+              onValueChange={([val]) => handleSliderChange(val)}
+              onValueCommit={([val]) => handleSliderCommit(val)}
+            >
+              <Slider.Track
+                id='track'
+                className='boottle-slider-track'
+              >
+                <Slider.Range
+                  className={`boottle-slider-range is-${bottleVisualState}`}
+                />
+                {/* ${currentBottleOz < 32 ? 'empty' : 'full'}`
+                /> */}
+                <Slider.Thumb
+                  className={`boottle-thumb is-${bottleVisualState}`}
+                />
+              </Slider.Track>
+            </Slider.Root>
+          </div>
+
+          <div className='hydration-metrics'>
+            <div className='current-oz'>
+              {currentBottleOz} / {HYDRATION.BOTTLE_SIZE} oz
+            </div>
+            <div className='total-oz'>
+              Total: {hydration.totalOz} / {hydration.goal} oz
+            </div>
+          </div>
+        </div>
+
+        {/* tally zone */}
+        <div className='hydration-tallies'>
+          <BottleCounter
+            dateKey={todayKey}
+            dailyTotalOz={hydration.totalOz}
+            setDailyTotalOz={(total) =>
+              setHydration((prev) => ({ ...prev, totalOz: total }))
+            }
+            completed={completedBottles}
+          />
+        </div>
+      </div>
+    </>
   )
 }

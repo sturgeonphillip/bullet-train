@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react'
-import './errands.css'
 import Form from './Form'
 import Errand from './Errand'
 import { ErrandProps } from '../../types/appTypes'
 // TODO: use in requestErrands function
-import { ONE_DAY, isOlderThan } from './filterErrands'
+import { ONE_DAY } from './filterErrands'
 
 const Display = () => {
   const [errands, setErrands] = useState<ErrandProps[]>([])
@@ -57,7 +56,6 @@ const Display = () => {
       }
 
       console.log(`Errand ${errandToUpdate.name.toUpperCase()} was updated.`)
-
       console.log(JSON.parse(JSON.stringify(errandToUpdate)))
     } catch (err) {
       console.error(`Error when updating errands: ${err}`)
@@ -73,7 +71,6 @@ const Display = () => {
     }
 
     const errandIndex = errands.findIndex((errand) => errand.id === id)
-
     if (errandIndex === -1) {
       console.error(`Errand with id ${id} is not found.`)
       return
@@ -90,7 +87,6 @@ const Display = () => {
       const options = {
         method: 'DELETE',
       }
-
       const res = await fetch(`http://localhost:3001/errands/${id}`, options)
 
       if (!res.ok) {
@@ -98,7 +94,6 @@ const Display = () => {
           `Failed to delete errand from database. Status code: ${res.status}`
         )
       }
-
       console.log(`Errand ${errandToDelete.name.toUpperCase()} was deleted.`)
     } catch (err) {
       console.log(err)
@@ -109,8 +104,6 @@ const Display = () => {
   }
 
   useEffect(() => {
-    console.log('Requesting Errands...')
-
     requestErrands()
   }, [])
 
@@ -141,11 +134,9 @@ const Display = () => {
   const HIDE_COMPLETED_AFTER_TIME = ONE_DAY
 
   const now = Date.now()
-  console.log('ERRANDS:', errands)
   const visibleErrands = errands.filter((errand) => {
     if (!errand.complete) return true
-
-    if (!errand.timeExecuted) return true
+    if (!errand.timeExecuted || errand.timeExecuted === 0) return true
 
     const timeSinceExecuted = now - errand.timeExecuted
     if (timeSinceExecuted < HIDE_COMPLETED_AFTER_TIME) {
@@ -153,7 +144,6 @@ const Display = () => {
     }
   })
 
-  console.log('VISIBLE:', visibleErrands)
   return (
     <>
       <div className='errands-container'>
@@ -167,8 +157,9 @@ const Display = () => {
 
         <ul>
           {visibleErrands.length > 0 ? (
-            visibleErrands.map((errand) => (
+            visibleErrands.map((errand, idx) => (
               <Errand
+                idx={idx}
                 key={errand.id}
                 id={errand.id}
                 name={errand.name}

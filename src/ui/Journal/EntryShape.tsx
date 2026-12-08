@@ -48,7 +48,7 @@ const EntryShape = ({
   if (!entry || entry.routines.length === 0) {
     return (
       <div>
-        <h4>Entry for {inputDate} is empty.</h4>
+        <h4>Entry for {inputDate} is empty or has no associated routines.</h4>
         <p>Add some routines.</p>
       </div>
     )
@@ -57,7 +57,7 @@ const EntryShape = ({
   if (entry.routines.length === 0) {
     return (
       <div>
-        <h4>Entry for {inputDate} is empty.</h4>
+        <h4>Entry for {inputDate} is empty or has no associated routines.</h4>
         <p>Add some routines.</p>
       </div>
     )
