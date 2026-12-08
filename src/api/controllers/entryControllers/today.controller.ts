@@ -9,6 +9,7 @@ import { sortEntries } from '../../../utils/sortEntries'
 import { getTodayKey } from '../../../utils/dateMethods'
 import { EntryProps, RoutineProps } from '../../../types/appTypes'
 import { createEntry } from '../../../lib/factories'
+import { getActiveRoutineNames } from '../../services/ensureDb'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -66,9 +67,9 @@ async function createTodayFromYesterday(today: string) {
     if (!yesterdayEntry) {
       const mostRecent = await getMostRecentExistingEntry()
 
-      if (mostRecent) {
-        routineList = mostRecent['routineList']
-      }
+      routineList = mostRecent
+        ? mostRecent['routineList']
+        : await getActiveRoutineNames()
     } else {
       routineList = yesterdayEntry.routines.map((x: RoutineProps) => x.name)
     }
@@ -118,6 +119,8 @@ async function getMostRecentExistingEntry() {
     const entryTuples: [string, EntryProps][] | undefined = Object.entries(
       json
     ).map(([key, val]) => [key, val as EntryProps])
+
+    if (entryTuples.length === 0) return undefined
 
     const mostRecent = entryTuples[entryTuples.length - 1]
 

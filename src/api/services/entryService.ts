@@ -18,9 +18,7 @@ class EntryService {
       console.log('Creating DB file at:', DB_PATH)
 
       // ensure directory exists
-      await fs.mkdir(path.join(__dirname, DB_PATH), { recursive: true })
-      await fs.writeFile(DB_PATH, '{}', 'utf-8')
-
+      await fs.mkdir(dirname(DB_PATH), { recursive: true })
       await fs.writeFile(DB_PATH, '{}', 'utf-8')
     }
   }

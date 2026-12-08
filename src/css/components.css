@@ -181,15 +181,6 @@ New-Balance-997H-South-Beach-Deep-Ozone-Blue-Guava-3 */
   }
 }
 
-.edit-errands-svg {
-  width: 18px;
-  height: 18px;
-  /* TODO: get deleted image */
-  background-image: url('edit-pencil.svg');
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
 .errand-li {
   display: flex;
   flex-direction: row;
